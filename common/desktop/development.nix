@@ -40,7 +40,7 @@ in
         #  GRANT ALL PRIVILEGES ON DATABASE ${host_name} TO ${host_name};
         #'';
       };
-      pgadmin.enable = config.services.postgresql.enable;
+      pgadmin.enable = false;
       ollama = {
         enable = config.common.development.ai.localhost.enable;
         package = pkgs.ollama-cuda;
