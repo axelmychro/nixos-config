@@ -33,11 +33,9 @@
         ];
         json = [
           "prettier"
-          "rustywind"
         ];
         jsonc = [
           "prettier"
-          "rustywind"
         ];
         typescript = [
           "prettier"
