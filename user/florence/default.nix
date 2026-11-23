@@ -34,7 +34,8 @@
             login = true;
             superuser = true;
           };
-          ensureDBOwnership = true;
+          # NOTE: This option creates a db with the name same as user.
+          ensureDBOwnership = false;
         }
       ];
       ensureDatabases = [ user.name ];
