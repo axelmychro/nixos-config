@@ -11,7 +11,7 @@
       #firefox
 
       # Clients
-      linphone
+      #linphone
       qbittorrent
       proton-vpn
       localsend
