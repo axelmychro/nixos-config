@@ -58,14 +58,8 @@
       mkConfig = import ./lib/mkconfig.nix { inherit inputs; };
 
       # Options
-      intel_gpu = ./modules/graphics/intel.nix;
-      nvidia_gpu = ./modules/graphics/nvidia.nix;
-      flatpak = ./modules/flatpak;
-      #libvirt = ./modules/virtualisation/libvirt.nix;
-      #vmware = ./modules/virtualisation/vmware.nix;
-      #docker = ./modules/virtualisation/docker.nix;
-      podman = ./modules/virtualisation/podman.nix;
-      aagl = ./modules/aagl;
+      intel_gpu = ./lib/graphics/intel.nix;
+      nvidia_gpu = ./lib/graphics/nvidia.nix;
     in
     {
       apps.${system} =
@@ -141,12 +135,14 @@
             #}
             intel_gpu
             nvidia_gpu
-            flatpak
-            #libvirt
-            #vmware
-            #docker
-            podman
-            aagl
+            ./modules/index.nix
+            {
+              modules = {
+                docker.enable = true;
+                podman.enable = true;
+                virtualMachines.enable = false;
+              };
+            }
           ];
           users = [
             "florence"

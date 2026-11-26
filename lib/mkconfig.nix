@@ -71,11 +71,11 @@ lib.nixosSystem {
   ++ lib.optionals (!minimal_system) [
     ../common/desktop
     inputs.home-manager.nixosModules.default
-    ../modules/home-manager
-    ../modules/audio
-    ../modules/bluetooth
-    ../modules/power
-    ../modules/graphics
+    ./home-manager
+    ./audio
+    ./bluetooth
+    ./power
+    ./graphics
   ]
   ++ lib.concatMap (
     ecosystem:
