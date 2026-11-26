@@ -19,6 +19,7 @@
       "libvirtd"
     ];
     packages = with pkgs; [
+      tealdeer
       eza
       fd
       ripgrep
