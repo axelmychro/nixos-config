@@ -6,7 +6,7 @@
 }:
 let
   web_browsers = {
-    brave = {
+    brave-browser = {
       command = "brave";
       entry = "com.brave.Browser.desktop";
       package = pkgs.brave;
@@ -30,7 +30,7 @@ in
       options = {
         program = lib.mkOption {
           type = lib.types.enum [
-            "brave"
+            "brave-browser"
             "google-chrome"
             "firefox"
           ];
