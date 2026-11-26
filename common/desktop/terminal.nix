@@ -28,14 +28,6 @@
       rar
       unrar
       p7zip
-
-      ## Forensic
-      file
-      sherlock
-      exiftool
-      steghide
-      stegseek
-      zsteg
     ];
   };
   options.common.terminal.enable = lib.mkEnableOption "Common desktop terminal options.";

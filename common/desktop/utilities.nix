@@ -25,6 +25,15 @@
       # clipboaard manager
       wl-clipboard # useful "... | wl-copy" pipe
       cliphist
+
+      ## Forensic
+      file
+      exiftool
+      steghide
+      stegseek
+      zsteg
+      sherlock
+      maigret
     ];
     programs.gnupg.agent.enable = true;
   };
