@@ -40,7 +40,12 @@ in
         #  GRANT ALL PRIVILEGES ON DATABASE ${host_name} TO ${host_name};
         #'';
       };
-      pgadmin.enable = false;
+      pgadmin = {
+        enable = true;
+        package = pkgs.pgadmin4.overrideAttrs (old: {
+          doInstallCheck = false;
+        });
+      };
       ollama = {
         enable = config.common.development.ai.localhost.enable;
         package = pkgs.ollama-cuda;
