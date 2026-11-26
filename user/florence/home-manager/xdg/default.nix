@@ -232,17 +232,6 @@ in
     ./terminal-emulator.nix
     ./text-editor.nix
   ];
-  defaultApplications = {
-    webBrowser.program = "google-chrome";
-    fileManager.program = "cosmic-files";
-    mailClient.program = "thunderbird";
-    audioPlayer.program = "amberol";
-    videoPlayer.program = "haruna";
-    imageViewer.program = "loupe";
-    calendar.program = "thunderbird";
-    terminalEmulator.program = "kitty";
-    textEditor.program = "zed";
-  };
   xdg = {
     enable = true;
     mimeApps = {

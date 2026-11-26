@@ -63,6 +63,17 @@
       };
       services.keybase.enable = true;
 
+      defaultApplications = {
+        webBrowser.program = "brave-browser";
+        fileManager.program = "cosmic-files";
+        mailClient.program = "thunderbird";
+        audioPlayer.program = "amberol";
+        videoPlayer.program = "haruna";
+        imageViewer.program = "loupe";
+        calendar.program = "thunderbird";
+        terminalEmulator.program = "kitty";
+        textEditor.program = "zed";
+      };
       imports = [
         # Foundational
         ./xdg
