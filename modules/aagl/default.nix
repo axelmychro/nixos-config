@@ -5,7 +5,7 @@
   imports = [ inputs.aagl.nixosModules.default ];
   programs = {
     anime-games-launcher.enable = false;
-    anime-game-launcher.enable = true;
+    anime-game-launcher.enable = false;
     honkers-railway-launcher.enable = false;
     honkers-launcher.enable = false;
     wavey-launcher.enable = false;
