@@ -25,6 +25,7 @@
       ripgrep
       trash-cli
       constrict
+      obsidian
 
       firefox
       mullvad-browser
