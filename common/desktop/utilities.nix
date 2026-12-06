@@ -13,8 +13,8 @@
       gnome-clocks
       age
       peazip
-      bitwarden-desktop
       ente-auth
+      #bitwarden-desktop
 
       # file manager
       #cosmic-files
