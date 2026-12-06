@@ -23,6 +23,7 @@ in
         "editorconfig"
         "git-firefly"
         "colored-zed-icons-theme"
+        "astro"
       ];
 
       userSettings = {
