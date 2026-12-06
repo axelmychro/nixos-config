@@ -28,6 +28,7 @@
       obsidian
 
       firefox
+      librewolf
       mullvad-browser
       tor-browser
     ];
