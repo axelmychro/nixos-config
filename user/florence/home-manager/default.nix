@@ -24,6 +24,7 @@
       fd
       ripgrep
       trash-cli
+      constrict
 
       firefox
       mullvad-browser
