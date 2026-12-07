@@ -5,6 +5,8 @@
   ...
 }:
 {
+  options.modules.podman.enable = lib.mkEnableOption "Enable Podman.";
+
   config = lib.mkIf config.modules.podman.enable {
     # Enable common container config files in /etc/containers
     virtualisation = {
@@ -23,5 +25,4 @@
       podman-compose # start group of containers for dev
     ];
   };
-  options.modules.podman.enable = lib.mkEnableOption "Enable the Podman module.";
 }

@@ -6,8 +6,8 @@
 }:
 {
   options.modules.virtual_machines = {
-    enable = lib.mkEnableOption "Enable virtual machines base support.";
-    vmware.enable = lib.mkEnableOption "Enable VMware host.";
+    enable = lib.mkEnableOption "Enable virtual machines.";
+    vmware.enable = lib.mkEnableOption "Enable VMware.";
     # NOTE: Make sure your user is in the group "libvirtd" to use.
     virt-manager.enable = lib.mkEnableOption "Enable Virtual Machine Manager and libvirtd.";
   };

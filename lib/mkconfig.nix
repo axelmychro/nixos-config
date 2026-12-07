@@ -75,7 +75,7 @@ lib.nixosSystem {
     ./audio
     ./bluetooth
     ./power
-    ./graphics
+    ../modules/graphics
   ]
   ++ lib.concatMap (
     ecosystem:

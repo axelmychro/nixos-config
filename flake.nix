@@ -57,9 +57,8 @@
       pkgs = inputs.nixpkgs.legacyPackages.${system};
       mkConfig = import ./lib/mkconfig.nix { inherit inputs; };
 
-      # Options
-      intel_gpu = ./lib/graphics/intel.nix;
-      nvidia_gpu = ./lib/graphics/nvidia.nix;
+      # Modules
+      graphics = ./modules/graphics;
       virtual_machines = ./modules/virtualisation/virtual-machines.nix;
     in
     {
@@ -120,7 +119,7 @@
         prts = mkConfig "prts" {
           inherit version system;
           ecosystem = [
-            # WARNING: KDE and Cosmic has a few issues if enabled together!
+            # WARNING: KDE and Cosmic have a few issues if enabled together!
 
             #"kde"
             "cosmic"
@@ -134,12 +133,19 @@
             #    millennium.overlays.default
             #  ];
             #}
-            intel_gpu
-            nvidia_gpu
+            graphics
             virtual_machines
             ./modules/index.nix
             {
               modules = {
+                graphics = {
+                  enable = true;
+                  intel.enable = true;
+                  nvidia = {
+                    enable = true;
+                    enable_cuda = false;
+                  };
+                };
                 docker.enable = true;
                 podman.enable = true;
                 virtual_machines.enable = true;

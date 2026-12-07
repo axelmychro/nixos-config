@@ -1,11 +1,12 @@
 { config, lib, ... }: {
+  options.modules.docker.enable = lib.mkEnableOption "Enable Docker.";
 
   config = lib.mkIf config.modules.docker.enable {
-    virtualisation.docker.enable = true;
-    # NOTE: If you use the btrfs filesystem, you might need to set the storageDriver option:
-    virtualisation.docker.storageDriver =
-      if (config.fileSystems."/".fsType == "btrfs") then "btrfs" else null;
-
+    virtualisation.docker = {
+      enable = true;
+      # NOTE: If you use the btrfs filesystem,
+      #       you might need to set the storageDriver option:
+      storageDriver = lib.mkIf (config.fileSystems."/".fsType == "btrfs") "btrfs";
+    };
   };
-  options.modules.docker.enable = lib.mkEnableOption "Enable the Docker module.";
 }
