@@ -63,20 +63,38 @@
     in
     {
       apps.${system} =
+        let
+          refreshGit = ''
+            git reset
+            git add --all
+          '';
+        in
         builtins.mapAttrs
           (name: script: {
             program = "${pkgs.writeShellScriptBin name script}/bin/${name}";
             type = "app";
           })
           {
-            build = "nixos-rebuild --sudo boot --flake .#$HOSTNAME";
-            check = "nixos-rebuild --sudo dry-run --flake .#$HOSTNAME";
+            build = ''
+              ${refreshGit}
+              nixos-rebuild --sudo boot --flake .#$HOSTNAME
+            '';
+            check = ''
+              ${refreshGit}
+              nixos-rebuild --sudo dry-run --flake .#$HOSTNAME
+            '';
+            run = ''
+              ${refreshGit}
+              nixos-rebuild --sudo switch --flake .#$HOSTNAME
+            '';
+            update = ''
+              nix flake update
+              ${refreshGit}
+            '';
             clean = ''
               sudo nix-collect-garbage --delete-old
               sudo nix store optimise
             '';
-            run = "nixos-rebuild --sudo switch --flake .#$HOSTNAME";
-            update = "nix flake update";
             default = "nix run .#run";
           };
       checks.${system}.pre-commit-check = inputs.git-hooks.lib.${system}.run {
