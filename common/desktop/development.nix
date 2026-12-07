@@ -4,18 +4,9 @@
   config,
   ...
 }:
-let
-  ai_packages = lib.optionals config.common.development.ai.enable (
-    with pkgs;
-    [
-      aichat
-      opencode
-      upscayl
-      video2x
-    ]
-  );
-  #host_name = config.networking.hostName;
-in
+#let
+#  host_name = config.networking.hostName;
+#in
 {
   config = lib.mkIf config.common.development.enable {
     services = {
@@ -25,7 +16,7 @@ in
         enableTCPIP = true;
         # port = 5432;
         authentication = pkgs.lib.mkOverride 10 ''
-          #type database DBuser origin-address auth-method
+          #type database DBuser origin_address auth_method
           local all      all     trust
           # ... other auth rules ...
 
@@ -71,7 +62,12 @@ in
         k9s
         swi-prolog
       ]
-      ++ ai_packages;
+      ++ lib.optionals config.common.development.ai.enable [
+        aichat
+        opencode
+        upscayl
+        video2x
+      ];
   };
   options.common.development = {
     enable = lib.mkEnableOption "Common desktop development options";
