@@ -161,7 +161,7 @@
                   intel.enable = true;
                   nvidia = {
                     enable = true;
-                    enable_cuda = false;
+                    enable_cuda = true;
                   };
                 };
                 docker.enable = true;
