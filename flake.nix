@@ -60,6 +60,7 @@
       # Options
       intel_gpu = ./lib/graphics/intel.nix;
       nvidia_gpu = ./lib/graphics/nvidia.nix;
+      virtual_machines = ./modules/virtualisation/virtual-machines.nix;
     in
     {
       apps.${system} =
@@ -123,7 +124,7 @@
 
             #"kde"
             "cosmic"
-            "hypr"
+            #"hypr"
             "sway"
           ];
           theme = "rose-pine-dawn";
@@ -135,12 +136,13 @@
             #}
             intel_gpu
             nvidia_gpu
+            virtual_machines
             ./modules/index.nix
             {
               modules = {
                 docker.enable = true;
                 podman.enable = true;
-                virtualMachines.enable = false;
+                virtual_machines.enable = true;
               };
             }
           ];
