@@ -65,7 +65,7 @@ lib.nixosSystem {
     { system.nixos.label = "${lib.concatStringsSep "-" ecosystem}-${version}"; }
     ../common/system
     ../host/${host}
-    ./nixosconfiguser.nix
+    ./nixosconfigusers.nix
   ]
   ++ userConfigurations
   ++ lib.optionals (!minimal_system) [
