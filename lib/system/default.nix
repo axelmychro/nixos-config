@@ -5,10 +5,11 @@
   ...
 }:
 {
-  #
-  # System
-  #
-  system.stateVersion = lib.mkForce version;
+  # Common System Configuration
+
+  ## Main
+
+  system.stateVersion = lib.mkDefault version;
   boot.kernelPackages = lib.mkDefault pkgs.linuxKernel.packages.linux_6_18;
 
   nix = {
@@ -18,6 +19,7 @@
       options = "--delete-old";
     };
     settings = {
+      # NOTE: No need for `sudo nix store optimise` if you got this!
       auto-optimise-store = true;
       experimental-features = [
         "nix-command"
@@ -27,13 +29,13 @@
   };
   nixpkgs.config.allowUnfree = lib.mkForce true;
 
-  #
-  # Network
-  #
+  ## Network
+
   networking = {
     firewall = {
-      # NOTE: Don't check for most VPNs to work.
-      #checkReversePath = false;
+      # NOTE: Disable and don't check for most VPNs to work.
+      #       Enabled by default.
+      checkReversePath = false;
       enable = false;
     };
     hosts = {
@@ -66,11 +68,11 @@
     };
   };
 
-  #
-  # Config
-  #
+  ## Programs
+
   programs = {
     git = {
+      enable = lib.mkDefault true;
       config = {
         alias = {
           co = "checkout";
@@ -85,11 +87,10 @@
         init.defaultBranch = "main";
         pull.rebase = true;
       };
-      enable = lib.mkDefault true;
     };
     vim = {
-      defaultEditor = lib.mkDefault true;
       enable = lib.mkDefault true;
+      defaultEditor = lib.mkDefault true;
     };
   };
   environment.shellAliases = {
