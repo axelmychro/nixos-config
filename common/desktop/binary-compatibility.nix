@@ -6,13 +6,17 @@
 }:
 {
   config = lib.mkIf config.common.binaryCompatibility.enable {
-    environment.systemPackages = with pkgs; [
-      binutils
-      steam-run
-    ];
+    environment = {
+      sessionVariables.LD_LIBRARY_PATH = "$NIX_LD_LIBRARY_PATH";
+      systemPackages = with pkgs; [
+        binutils
+        steam-run
+      ];
+    };
     programs = {
       nix-ld = {
         enable = true;
+        libraries = [ pkgs.stdenv.cc.cc.lib ];
       };
       fuse = {
         enable = true;
