@@ -31,6 +31,7 @@ in
   };
   wayland.desktopManager.cosmic = {
     enable = true;
+    compositor.autotile = true;
     appearance = {
       theme = {
         inherit mode;
