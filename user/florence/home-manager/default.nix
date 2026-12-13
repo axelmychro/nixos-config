@@ -45,6 +45,7 @@
         wallpaper-file
         ;
       nixpkgs_options = {
+        cosmic_enabled = config.services.desktopManager.cosmic.enable;
         user_shell = config.users.users.${user.name}.shell;
         hyprland = {
           is_enabled = config.programs.hyprland.enable;

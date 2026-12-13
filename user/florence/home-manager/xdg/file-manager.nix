@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  nixpkgs_options,
   pkgs,
   ...
 }:
@@ -9,7 +10,8 @@ let
     cosmic-files = {
       command = "cosmic-files";
       entry = "com.system76.CosmicFiles.desktop";
-      package = pkgs.cosmic-files;
+      # NOTE: Optional to prevent system or home duplicate package.
+      package = lib.optional (!nixpkgs_options.cosmic_enabled) pkgs.cosmic-files;
     };
     dolphin = {
       command = "dolphin";
@@ -44,6 +46,6 @@ in
   config = {
     defaultApplications.fileManager.command = default_file_manager.command;
     defaultApplications.fileManager.entry = default_file_manager.entry;
-    home.packages = [ default_file_manager.package ];
+    home.packages = default_file_manager.package;
   };
 }
