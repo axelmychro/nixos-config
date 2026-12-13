@@ -1,4 +1,4 @@
-_: {
+{
   services.pipewire = {
     enable = true;
     audio.enable = true;
@@ -9,6 +9,8 @@ _: {
       enable = true;
       support32Bit = true;
     };
-    jack.enable = true;
+    # BUG: For some reason, enabling jack will
+    #      OVERRIDE $LD_LIBRARY_PATH towards it.
+    jack.enable = false;
   };
 }
