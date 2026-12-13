@@ -28,9 +28,11 @@
       obsidian
 
       firefox
-      librewolf
-      mullvad-browser
+      #librewolf
+      #mullvad-browser
       tor-browser
+
+      r2modman
     ];
   };
   home-manager = {
