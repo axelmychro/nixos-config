@@ -66,7 +66,6 @@
           size = 64;
         };
       };
-      services.keybase.enable = true;
 
       defaultApplications = {
         webBrowser.program = "brave-browser";
