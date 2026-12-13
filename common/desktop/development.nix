@@ -4,17 +4,13 @@
   config,
   ...
 }:
-#let
-#  host_name = config.networking.hostName;
-#in
 {
   config = lib.mkIf config.common.development.enable {
     services = {
       postgresql = {
-        enable = true;
-        #ensureDatabases = [ host_name ];
+        enable = false;
         enableTCPIP = true;
-        # port = 5432;
+        #port = 5432;
         authentication = pkgs.lib.mkOverride 10 ''
           #type database DBuser origin_address auth_method
           local all      all     trust
@@ -25,17 +21,24 @@
           # ipv6
           host  all      all     ::1/128        trust
         '';
-        #initialScript = pkgs.writeText "initialScript" ''
-        #  CREATE ROLE ${host_name} WITH LOGIN PASSWORD '${host_name}' CREATEDB;
-        #  CREATE DATABASE ${host_name};
-        #  GRANT ALL PRIVILEGES ON DATABASE ${host_name} TO ${host_name};
-        #'';
+        initialScript =
+          let
+            host_name = config.networking.hostName;
+          in
+          pkgs.writeText "initial_script" ''
+            CREATE ROLE ${host_name} WITH LOGIN PASSWORD '${host_name}' CREATEDB;
+            CREATE DATABASE ${host_name};
+            GRANT ALL PRIVILEGES ON DATABASE ${host_name} TO ${host_name};
+          '';
+        # Same thing here, but only db.
+        #ensureDatabases = [ host_name ];
       };
       pgadmin = {
-        enable = true;
-        package = pkgs.pgadmin4.overrideAttrs (old: {
-          doInstallCheck = false;
-        });
+        enable = false;
+        #package = pkgs.pgadmin4.overrideAttrs (old: {
+        #  NOTE: In case pgAdmin couldn't install properly.
+        #  doInstallCheck = false;
+        #});
       };
       ollama = {
         enable = config.common.development.ai.localhost.enable;
