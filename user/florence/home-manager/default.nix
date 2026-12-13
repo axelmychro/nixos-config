@@ -90,6 +90,7 @@
         # Supplementary
         ./bash
         ./cava
+        ./cmus
         ./direnv
         ./editorconfig
         ./fastfetch
