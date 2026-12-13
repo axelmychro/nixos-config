@@ -60,11 +60,11 @@
         lua
         nodejs
         pnpm
-        postman
-        rainfrog
-        k9s
-        swi-prolog
+        #postman
+        #swi-prolog
+        #k9s
       ]
+      ++ lib.optionals config.services.postgresql.enable [ rainfrog ]
       ++ lib.optionals config.common.development.ai.enable [
         aichat
         opencode
