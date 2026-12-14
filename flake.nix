@@ -165,7 +165,7 @@
                   };
                 };
                 docker.enable = false;
-                podman.enable = false;
+                podman.enable = true;
                 virtual_machines.enable = true;
               };
             }
