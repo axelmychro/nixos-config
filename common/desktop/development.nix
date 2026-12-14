@@ -34,7 +34,7 @@
         #ensureDatabases = [ host_name ];
       };
       pgadmin = {
-        enable = false;
+        enable = config.services.postgresql.enable;
         #package = pkgs.pgadmin4.overrideAttrs (old: {
         #  NOTE: In case pgAdmin couldn't install properly.
         #  doInstallCheck = false;
@@ -47,7 +47,8 @@
       };
       open-webui = {
         enable = config.common.development.ai.localhost.enable;
-        port = 8081;
+        environment.WEBUI_AUTH = "False";
+        port = 53801;
       };
     };
     programs.tmux.enable = true;
@@ -56,6 +57,9 @@
       [
         #zed-editor
         vscodium # NOTE: Temporary package
+        #sqlite
+        #rainfrog
+        #sqlit-tui
         python3
         lua
         nodejs
@@ -64,12 +68,22 @@
         #swi-prolog
         #k9s
       ]
-      ++ lib.optionals config.services.postgresql.enable [ rainfrog ]
       ++ lib.optionals config.common.development.ai.enable [
+        # General
+        openclaw
         aichat
+
+        # Code
         opencode
+        crush
+        #claude-code # by Anthropic, requires subscription.
+        #codex #by OpenAI, requires phone number.
+        #gemini-cli # by Google.
+
+        # Generative
         upscayl
-        video2x
+        pixel
+
       ];
   };
   options.common.development = {
