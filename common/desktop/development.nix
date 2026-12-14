@@ -45,16 +45,12 @@
         package = pkgs.ollama-cuda;
         port = 11434;
       };
-      open-webui = {
-        enable = config.common.development.ai.localhost.enable;
-        environment.WEBUI_AUTH = "False";
-        port = 53801;
-      };
     };
     programs.tmux.enable = true;
     environment.systemPackages =
       with pkgs;
       [
+        github-cli
         #zed-editor
         vscodium # NOTE: Temporary package
         #sqlite
@@ -70,7 +66,7 @@
       ]
       ++ lib.optionals config.common.development.ai.enable [
         # General
-        openclaw
+        #openclaw
         aichat
 
         # Code
@@ -82,15 +78,14 @@
 
         # Generative
         upscayl
-        pixel
-
+        video2x
       ];
   };
   options.common.development = {
     enable = lib.mkEnableOption "Common desktop development options";
     ai = {
       enable = lib.mkEnableOption "AI in development.";
-      localhost.enable = lib.mkEnableOption "Host local LLM with ollama and open-webui.";
+      localhost.enable = lib.mkEnableOption "Host local LLM.";
     };
   };
 }
