@@ -88,7 +88,7 @@
     };
   };
   common = {
-    binaryCompatibility.enable = true;
+    binary_compatibility.enable = true;
     development = {
       enable = true;
       ai = {

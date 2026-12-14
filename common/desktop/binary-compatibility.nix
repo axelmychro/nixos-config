@@ -5,8 +5,10 @@
   ...
 }:
 {
-  config = lib.mkIf config.common.binaryCompatibility.enable {
+  config = lib.mkIf config.common.binary_compatibility.enable {
     environment = {
+      # NOTE: This is to fix the missing libraries required by programs.
+      #       They were not actually missing, the path to them were.
       sessionVariables.LD_LIBRARY_PATH = "$NIX_LD_LIBRARY_PATH";
       systemPackages = with pkgs; [
         binutils
@@ -24,7 +26,6 @@
       };
       appimage = {
         enable = true;
-        binfmt = true;
         # NOTE: This option cures this disease,
         #       """
         #       *: error while loading shared libraries:
@@ -38,8 +39,9 @@
               libsoup_3
             ];
         };
+        binfmt = true;
       };
     };
   };
-  options.common.binaryCompatibility.enable = lib.mkEnableOption "Common binary compatibility options.";
+  options.common.binary_compatibility.enable = lib.mkEnableOption "Common binary compatibility options.";
 }
