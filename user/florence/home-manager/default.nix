@@ -27,11 +27,6 @@
       constrict
       obsidian
 
-      firefox
-      #librewolf
-      #mullvad-browser
-      tor-browser
-
       r2modman
     ];
   };

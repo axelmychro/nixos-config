@@ -9,14 +9,15 @@
     environment.systemPackages = with pkgs; [
       # Browser
       #firefox
+      librewolf
+      tor-browser
 
       # Clients
-      #linphone
       qbittorrent
       proton-vpn
       localsend
     ];
-    #programs.thunderbird.enable = true;
+    programs.thunderbird.enable = false;
   };
   options.common.internet.enable = lib.mkEnableOption "Common desktop internet packages.";
 }
