@@ -1,5 +1,4 @@
-{ inputs, ... }:
-{
+{ inputs, ... }: {
   imports = [ inputs.nixcord.homeModules.default ];
   programs.nixcord = {
     enable = true;
@@ -12,6 +11,7 @@
         downloadAllAttachments.enable = true;
         viewRaw.enable = true;
         customRpc.enable = true;
+        declutter.enable = true;
       };
     };
   };
