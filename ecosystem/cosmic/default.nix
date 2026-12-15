@@ -2,8 +2,8 @@
 {
   services = {
     desktopManager.cosmic.enable = true;
-    #displayManager.cosmic-greeter.enable = true;
-    system76-scheduler.enable = true;
+    displayManager.cosmic-greeter.enable = false;
+    system76-scheduler.enable = false;
   };
   # HACK: For whatever reason, this "fixed" cosmic-screenshot not running.
   #       Not sure why it wouldn't launch in the first place.

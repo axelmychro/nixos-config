@@ -72,13 +72,12 @@
         # Code
         opencode
         crush
-        aider-chat
-
         #claude-code # by Anthropic, requires subscription.
-        #codex #by OpenAI, requires phone number.
-        #gemini-cli # by Google.
+        #codex #by OpenAI, requires subscription.
+        gemini-cli # by Google.
 
         # Generative
+        # BUG: I'd rather open upscayl through the terminal.
         upscayl
         video2x
       ];
