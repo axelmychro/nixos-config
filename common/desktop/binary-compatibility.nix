@@ -9,7 +9,7 @@
     environment = {
       # NOTE: This is to fix the missing libraries required by programs.
       #       They were not actually missing, the path to them were.
-      sessionVariables.LD_LIBRARY_PATH = "$NIX_LD_LIBRARY_PATH";
+      #sessionVariables.LD_LIBRARY_PATH = "$NIX_LD_LIBRARY_PATH";
       systemPackages = with pkgs; [
         binutils
         steam-run
@@ -18,7 +18,7 @@
     programs = {
       nix-ld = {
         enable = true;
-        libraries = [ pkgs.stdenv.cc.cc.lib ];
+        #libraries = [ pkgs.stdenv.cc.cc.lib ];
       };
       fuse = {
         enable = true;
