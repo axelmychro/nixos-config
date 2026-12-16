@@ -21,6 +21,7 @@
       #amberol
       eartag
       easyeffects
+      audacity
 
       # Image
       imagemagick
