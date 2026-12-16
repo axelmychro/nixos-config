@@ -15,6 +15,8 @@
       peazip
       ente-auth
       #bitwarden-desktop
+      pandoc
+      jq
 
       # file manager
       #cosmic-files
