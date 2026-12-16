@@ -90,6 +90,7 @@
   common = {
     binary_compatibility.enable = true;
     development = {
+      qt.enable = true;
       enable = true;
       ai = {
         enable = true;

@@ -47,43 +47,58 @@
       };
     };
     programs.tmux.enable = true;
-    environment.systemPackages =
-      with pkgs;
-      [
-        github-cli
-        #zed-editor
-        vscodium # NOTE: Temporary package
-        #sqlite
-        #rainfrog
-        #sqlit-tui
-        python3
-        lua
-        nodejs
-        pnpm
-        #postman
-        #swi-prolog
-        #k9s
-      ]
-      ++ lib.optionals config.common.development.ai.enable [
-        # General
-        #openclaw
-        aichat
+    environment = {
+      #sessionVariables.QT_PLUGIN_PATH = "${pkgs.qt6.qtbase}/lib/qt-6/plugins";
+      systemPackages =
+        with pkgs;
+        [
+          github-cli
+          #zed-editor
+          vscodium # NOTE: Temporary package
+          #sqlite
+          #rainfrog
+          #sqlit-tui
+          python3
+          lua
+          nodejs
+          pnpm
+          #postman
+          #swi-prolog
+          #k9s
+        ]
+        ++ lib.optionals config.common.development.qt.enable [
+          qt6.qtbase
+          qt6.qttools
+          qt6.qtdeclarative
+          qt6.qt5compat
+          qt6.qtwebengine # This contains the WebEngineWidgets config
+          cmake
+          gnumake
+          gdb
+          qtcreator
+        ]
+        ++ lib.optionals config.common.development.ai.enable [
+          # General
+          #openclaw
+          aichat
 
-        # Code
-        opencode
-        crush
-        #claude-code # by Anthropic, requires subscription.
-        #codex #by OpenAI, requires subscription.
-        gemini-cli # by Google.
+          # Code
+          opencode
+          crush
+          #claude-code # by Anthropic, requires subscription.
+          #codex #by OpenAI, requires subscription.
+          gemini-cli # by Google.
 
-        # Generative
-        # BUG: I'd rather open upscayl through the terminal.
-        upscayl
-        video2x
-      ];
+          # Generative
+          # BUG: I'd rather open upscayl through the terminal.
+          upscayl
+          video2x
+        ];
+    };
   };
   options.common.development = {
     enable = lib.mkEnableOption "Common desktop development options";
+    qt.enable = lib.mkEnableOption "Development environment with Qt Creator";
     ai = {
       enable = lib.mkEnableOption "AI in development.";
       localhost.enable = lib.mkEnableOption "Host local LLM.";
