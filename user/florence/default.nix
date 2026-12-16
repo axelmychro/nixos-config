@@ -5,7 +5,7 @@
 }:
 {
   _module.args.user = {
-    real_name = "Axel";
+    full_name = "Axel";
     name = "florence";
     home_dir = "/home/${user.name}";
     email = "axelmychro@gmail.com";

@@ -4,9 +4,9 @@
     settings = {
       user = {
         inherit (user) email;
-        name = "Axel";
+        name = user.full_name;
       };
-      # NOTE:: Codeberg is advanced enough to accept ssh signatures, GitHub is not.
+      # NOTE:: Codeberg is advanced enough to accept ssh signatures, GitHub is not, so use gpg.
       commit.gpgSign = true;
     };
   };
