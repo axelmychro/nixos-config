@@ -52,6 +52,7 @@
       systemPackages =
         with pkgs;
         [
+          gcc
           github-cli
           #zed-editor
           vscodium # NOTE: Temporary package
