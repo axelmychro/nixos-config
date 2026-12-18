@@ -19,6 +19,7 @@
       options = "--delete-old";
     };
     settings = {
+      warn-dirty = false;
       # NOTE: No need for `sudo nix store optimise` if you got this!
       auto-optimise-store = true;
       experimental-features = [
