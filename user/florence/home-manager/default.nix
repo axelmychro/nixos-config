@@ -59,10 +59,9 @@
           enable = true;
           package = pkgs.rose-pine-cursor;
           name = "BreezeX-RosePineDawn-Linux";
-          size = 64;
+          size = 32;
         };
       };
-
       defaultApplications = {
         webBrowser.program = "brave-browser";
         fileManager.program = "cosmic-files";
