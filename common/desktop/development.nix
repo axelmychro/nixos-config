@@ -60,6 +60,7 @@
           #rainfrog
           #sqlit-tui
           python3
+          uv
           lua
           nodejs
           pnpm
