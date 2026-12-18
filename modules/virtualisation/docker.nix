@@ -1,4 +1,10 @@
-{ config, lib, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
   options.modules.docker.enable = lib.mkEnableOption "Enable Docker.";
 
   config = lib.mkIf config.modules.docker.enable {
@@ -13,5 +19,8 @@
       };
     };
     hardware.nvidia-container-toolkit.enable = config.modules.graphics.nvidia.enable;
+    environment.systemPackages = with pkgs; [
+      docker-compose
+    ];
   };
 }
