@@ -12,5 +12,6 @@
         storageDriver = lib.mkIf (config.fileSystems."/".fsType == "btrfs") "btrfs";
       };
     };
+    hardware.nvidia-container-toolkit.enable = config.modules.graphics.nvidia.enable;
   };
 }
