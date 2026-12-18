@@ -21,6 +21,7 @@
     hardware.nvidia-container-toolkit.enable = config.modules.graphics.nvidia.enable;
     environment.systemPackages = with pkgs; [
       docker-compose
+      lazydocker
     ];
   };
 }
