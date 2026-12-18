@@ -43,6 +43,11 @@
     };
     silentSDDM.url = "github:axelmychro/SilentSDDM/axelmychro/amiya";
 
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
     nixcord.url = "github:4evy/nixcord";
     aagl.url = "github:ezKEa/aagl-gtk-on-nix/release-26.05";
@@ -145,6 +150,7 @@
           ];
           theme = "rose-pine-dawn";
           extraModules = [
+            { nixpkgs.overlays = [ inputs.rust-overlay.overlays.default ]; }
             graphics
             virtual_machines
             ./modules/index.nix
