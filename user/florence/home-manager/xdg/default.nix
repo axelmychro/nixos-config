@@ -233,6 +233,7 @@ in
     ./text-editor.nix
   ];
   xdg = {
+    configFile."mimeapps.list".force = true;
     enable = true;
     mimeApps = {
       enable = true;
