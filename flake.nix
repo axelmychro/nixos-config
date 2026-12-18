@@ -164,9 +164,9 @@
                     enable_cuda = false;
                   };
                 };
-                docker.enable = false;
-                podman.enable = true;
-                virtual_machines.enable = true;
+                docker.enable = true;
+                podman.enable = false;
+                virtual_machines.enable = false;
               };
             }
           ];
