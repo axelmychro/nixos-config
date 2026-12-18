@@ -142,7 +142,7 @@
             #"kde"
             "cosmic"
             #"hypr"
-            "sway"
+            #"sway"
           ];
           theme = "rose-pine-dawn";
           extraModules = [
