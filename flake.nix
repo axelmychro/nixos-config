@@ -44,7 +44,6 @@
     silentSDDM.url = "github:axelmychro/SilentSDDM/axelmychro/amiya";
 
     nixvim.url = "github:nix-community/nixvim/nixos-26.05";
-    #millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
     nixcord.url = "github:4evy/nixcord";
     aagl.url = "github:ezKEa/aagl-gtk-on-nix/release-26.05";
   };
@@ -146,11 +145,6 @@
           ];
           theme = "rose-pine-dawn";
           extraModules = [
-            #{
-            #  nixpkgs.overlays = with inputs; [
-            #    millennium.overlays.default
-            #  ];
-            #}
             graphics
             virtual_machines
             ./modules/index.nix
