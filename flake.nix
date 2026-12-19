@@ -91,13 +91,18 @@
               ${refreshGit}
               nixos-rebuild --sudo switch --flake .#$HOSTNAME
             '';
-            update = ''
+            update-flake = ''
               nix flake update
               ${refreshGit}
             '';
             clean = ''
               sudo nix-collect-garbage --delete-old
               sudo nix store optimise
+            '';
+            upgrade-nixpkgs = ''
+              nix-channel --update
+              nixos-rebuild --sudo switch --upgrade --flake .#$HOSTNAME
+              ${refreshGit}
             '';
             default = "nix run .#run";
           };
