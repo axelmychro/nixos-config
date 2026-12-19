@@ -1,5 +1,5 @@
-{ inputs, pkgs, ... }: {
-  imports = [ inputs.nixcord.homeModules.default ];
+{ inputs, ... }: {
+  imports = [ inputs.nixcord.homeModules.nixcord ];
 
   programs.nixcord = {
     enable = true;
