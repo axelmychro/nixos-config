@@ -63,6 +63,7 @@
           uv
           lua
           nodejs
+          bun
           pnpm
           #postman
           #swi-prolog
