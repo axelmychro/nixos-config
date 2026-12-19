@@ -17,6 +17,7 @@
       #bitwarden-desktop
       pandoc
       jq
+      pup
 
       # file manager
       #cosmic-files
