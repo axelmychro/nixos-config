@@ -20,12 +20,12 @@
   inputs = {
     git-hooks.url = "github:cachix/git-hooks.nix";
 
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    stylix.url = "github:nix-community/stylix/release-26.05";
+    stylix.url = "github:nix-community/stylix/release-26.11";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     cosmic-manager = {
       url = "github:HeitorAugustoLN/cosmic-manager";
@@ -48,9 +48,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
     nixcord.url = "github:4evy/nixcord";
-    aagl.url = "github:ezKEa/aagl-gtk-on-nix/release-26.05";
+    aagl.url = "github:ezKEa/aagl-gtk-on-nix/release-26.11";
   };
 
   outputs =
