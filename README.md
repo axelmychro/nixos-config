@@ -1,9 +1,32 @@
 # NixOS Config
 
+## Upgrading
+
+This is a flake-based system, meaning one just change (for example):
+
+```nix
+nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+```
+
+To:
+
+```nix
+nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+```
+
+### Channels
+
+- Upgrading guide: [manual](https://nixos.org/manual/nixos/stable/#sec-upgrading)
+- NixOS channels: [list](https://channels.nixos.org)
+
+  ```sh
+  nix-channel --update
+  ```
+
+## Current Configuration
+
 - Release: 26.05 x86_64-linux
 - Bootloader: [GRUB](https://www.gnu.org/software/grub) ([theme](https://github.com/Shelton786/Grub-Themes-Arknights_Priestess))
-
-## Example Configuration
 
 <details>
   <summary>Preview</summary>
