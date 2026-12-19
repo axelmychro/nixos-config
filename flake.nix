@@ -104,6 +104,12 @@
               nixos-rebuild --sudo switch --upgrade --flake .#$HOSTNAME
               ${refreshGit}
             '';
+            news = ''
+              curl -Ls https://nixos.org/blog/announcements \
+              	| pup 'h1, h2 text{}' \
+              	| rg -v '^(Footer|Blog / Announcements)$' \
+              	| tail
+            '';
             default = "nix run .#run";
           };
       checks.${system}.pre-commit-check = inputs.git-hooks.lib.${system}.run {
