@@ -22,7 +22,7 @@
     programs.steam = {
       # NOTE: Millenium has a hash mismatch as of 19-11-2026.
 
-      #package = pkgs.millennium-steam;
+      package = pkgs.steamWithMillennium;
       enable = true;
     };
     programs.gamemode.enable = true;
