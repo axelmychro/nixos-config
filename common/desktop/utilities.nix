@@ -19,6 +19,9 @@
       jq
       pup
 
+      # text editor
+      mousepad
+
       # file manager
       #cosmic-files
 
