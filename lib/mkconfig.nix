@@ -71,7 +71,7 @@ lib.nixosSystem {
   ++ lib.optionals (!minimal_system) [
     ../common/desktop
     inputs.home-manager.nixosModules.default
-    ./home-manager
+    ../modules/home-manager
     ./audio
     ./bluetooth
     ./power
