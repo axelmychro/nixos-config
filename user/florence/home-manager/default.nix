@@ -77,7 +77,6 @@
         # Foundational
         ./xdg
         ./stylix
-        ./cosmic-manager
         ./plasma-manager
         ./nixvim
         ./noctalia

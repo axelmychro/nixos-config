@@ -27,13 +27,6 @@
     };
     stylix.url = "github:nix-community/stylix/release-26.11";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
-    cosmic-manager = {
-      url = "github:HeitorAugustoLN/cosmic-manager";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        home-manager.follows = "home-manager";
-      };
-    };
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs = {
