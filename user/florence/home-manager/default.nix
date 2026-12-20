@@ -26,8 +26,10 @@
       trash-cli
       constrict
       obsidian
+      freetube
 
       r2modman
+      gale
     ];
   };
   home-manager = {
