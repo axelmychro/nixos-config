@@ -90,7 +90,8 @@
           crush
           #claude-code # by Anthropic, requires subscription.
           #codex #by OpenAI, requires subscription.
-          gemini-cli # by Google.
+          antigravity-ide
+          antigravity-cli
 
           # Generative
           # BUG: I'd rather open upscayl through the terminal.
