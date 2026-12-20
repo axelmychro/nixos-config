@@ -147,10 +147,12 @@
           ecosystem = [
             # WARNING: KDE and Cosmic have a few issues if enabled together!
 
-            #"kde"
             "cosmic"
+            #"gnome"
             #"hypr"
-            #"sway"
+            #"kde"
+            #"niri"
+            "sway"
           ];
           theme = "rose-pine-dawn";
           extraModules = [
