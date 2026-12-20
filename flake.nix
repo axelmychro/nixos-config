@@ -1,7 +1,7 @@
 {
   description = ''
     A rolling release flake for my workstation.
-    Like a phoe-nix, cry and rise up from the ash!
+    Like a phoenix, cry and rise up from the ash!
   '';
 
   nixConfig = {
@@ -173,7 +173,7 @@
                       enable_cuda = false;
                     };
                   };
-                  docker.enable = true;
+                  docker.enable = false;
                   podman.enable = true;
                   virtual_machines.enable = false;
                 };
