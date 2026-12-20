@@ -1,8 +1,8 @@
 { inputs, ... }:
 host:
 {
-  version,
-  system,
+  nixos_install_version,
+  system_architecture,
   assets ? ../assets,
 
   ## Required
@@ -51,8 +51,8 @@ let
   #
   defaultArgs = {
     inherit
-      version
-      system
+      nixos_install_version
+      system_architecture
       assets
       theme
       wallpaper-file
@@ -62,7 +62,7 @@ let
 in
 lib.nixosSystem {
   modules = [
-    { system.nixos.label = "${lib.concatStringsSep "-" ecosystem}-${version}"; }
+    { system.nixos.label = "${lib.concatStringsSep "-" ecosystem}-${nixos_install_version}"; }
     ./system
     ../host/${host}
     ./nixosconfigusers.nix

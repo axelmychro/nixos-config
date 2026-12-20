@@ -1,6 +1,6 @@
 {
   config,
-  version,
+  nixos_install_version,
   ...
 }:
 {
@@ -10,7 +10,7 @@
     sharedModules = [
       {
         # WARNING: HM is developed against nixos-unstable!
-        home.stateVersion = version;
+        home.stateVersion = nixos_install_version;
         xdg.portal = {
           enable = config.xdg.portal.enable;
           config = config.xdg.portal.config;

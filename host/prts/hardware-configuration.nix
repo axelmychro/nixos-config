@@ -1,5 +1,5 @@
 {
-  system,
+  system_architecture,
   config,
   lib,
   modulesPath,
@@ -37,6 +37,6 @@
 
   swapDevices = [ ];
 
-  nixpkgs.hostPlatform = lib.mkDefault system;
+  nixpkgs.hostPlatform = lib.mkDefault system_architecture;
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

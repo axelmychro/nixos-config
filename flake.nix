@@ -49,9 +49,8 @@
   outputs =
     { self, ... }@inputs:
     let
-      version = "26.05";
-      system = "x86_64-linux";
-      pkgs = inputs.nixpkgs.legacyPackages.${system};
+      system_architecture = "x86_64-linux";
+      pkgs = inputs.nixpkgs.legacyPackages.${system_architecture};
       mkConfig = import ./lib/mkconfig.nix { inherit inputs; };
 
       # Modules
@@ -59,7 +58,7 @@
       virtual_machines = ./modules/virtualisation/virtual-machines.nix;
     in
     {
-      apps.${system} =
+      apps.${system_architecture} =
         let
           refreshGit = ''
             git reset
@@ -105,7 +104,7 @@
             '';
             default = "nix run .#run";
           };
-      checks.${system}.pre-commit-check = inputs.git-hooks.lib.${system}.run {
+      checks.${system_architecture}.pre-commit-check = inputs.git-hooks.lib.${system_architecture}.run {
         hooks = {
           deadnix = {
             enable = true;
@@ -122,9 +121,9 @@
         };
         src = ./.;
       };
-      devShells.${system}.default =
+      devShells.${system_architecture}.default =
         let
-          inherit (self.checks.${system}.pre-commit-check) shellHook enabledPackages;
+          inherit (self.checks.${system_architecture}.pre-commit-check) shellHook enabledPackages;
         in
         pkgs.mkShell {
           inherit shellHook;
@@ -132,7 +131,7 @@
         };
       formatter =
         let
-          config = self.checks.${system}.pre-commit-check.config;
+          config = self.checks.${system_architecture}.pre-commit-check.config;
           inherit (config) package configFile;
           script = "${pkgs.lib.getExe package} run --all-files --config ${configFile}";
         in
@@ -142,45 +141,49 @@
       # NixOS Configurations
       #
       nixosConfigurations = {
-        prts = mkConfig "prts" {
-          inherit version system;
-          ecosystem = [
-            # WARNING: KDE and Cosmic have a few issues if enabled together!
+        prts =
+          let
+            nixos_install_version = "26.05";
+          in
+          mkConfig "prts" {
+            inherit nixos_install_version system_architecture;
+            ecosystem = [
+              # WARNING: KDE and Cosmic have a few issues if enabled together!
 
-            "cosmic"
-            #"gnome"
-            #"hypr"
-            #"kde"
-            #"niri"
-            "sway"
-          ];
-          theme = "rose-pine-dawn";
-          extraModules = [
-            { nixpkgs.overlays = [ inputs.rust-overlay.overlays.default ]; }
-            graphics
-            virtual_machines
-            ./modules/index.nix
-            {
-              modules = {
-                graphics = {
-                  enable = true;
-                  intel.enable = true;
-                  nvidia = {
+              "cosmic"
+              #"gnome"
+              #"hypr"
+              #"kde"
+              #"niri"
+              "sway"
+            ];
+            theme = "rose-pine-dawn";
+            extraModules = [
+              { nixpkgs.overlays = [ inputs.rust-overlay.overlays.default ]; }
+              graphics
+              virtual_machines
+              ./modules/index.nix
+              {
+                modules = {
+                  graphics = {
                     enable = true;
-                    enable_cuda = false;
+                    intel.enable = true;
+                    nvidia = {
+                      enable = true;
+                      enable_cuda = false;
+                    };
                   };
+                  docker.enable = true;
+                  podman.enable = true;
+                  virtual_machines.enable = false;
                 };
-                docker.enable = true;
-                podman.enable = false;
-                virtual_machines.enable = false;
-              };
-            }
-          ];
-          users = [
-            "florence"
-            "priestess"
-          ];
-        };
+              }
+            ];
+            users = [
+              "florence"
+              "priestess"
+            ];
+          };
         prts-web = mkConfig "prts-web" {
           users = [ "axelmychro" ];
         };
