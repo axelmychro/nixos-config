@@ -9,47 +9,30 @@ host:
   users,
 
   ## Optional
-  ecosystem ? [ ],
-  extraArgs ? { },
-  extraModules ? [ ],
+  ecosystems ? [ ],
+  extra_args ? { },
+  extra_modules ? [ ],
   theme ? "rose-pine",
 }:
 let
   inherit (inputs.nixpkgs) lib;
-  minimal_system = ecosystem == [ ] || builtins.elem "server" ecosystem;
 
-  userConfigurations = lib.concatMap (
-    u:
-    let
-      userConfigurationFile = ../user/${u};
-      userHomeManagerConfigurationFile = userConfigurationFile + /home-manager;
-    in
-    [ userConfigurationFile ]
-    ++ lib.optionals (!minimal_system && builtins.pathExists userHomeManagerConfigurationFile) [
-      userHomeManagerConfigurationFile
-    ]
-  ) users;
+  is_server_system = ecosystems == [ ];
 
-  #
-  # Theming
-  #
-  wallpaperFiles = {
+  wallpaper_files = {
     rose-pine = "wallpaper-rose_pine-text.jpg";
     rose-pine-dawn = "/wallpaper-rose_pine-phoenix_reffaella.png";
   };
-  wallpaperFileName =
-    wallpaperFiles.${theme} or (throw ''
+  wallpaper_file_name =
+    wallpaper_files.${theme} or (throw ''
       Unknown theme "${theme}".
       Available themes: ${
-        lib.concatStringsSep "\n" (lib.mapAttrsToList (name: _: "  - ${name}") wallpaperFiles)
+        lib.concatStringsSep "\n" (lib.mapAttrsToList (name: _: "  - ${name}") wallpaper_files)
       }
     '');
-  wallpaper-file = "${assets}/${wallpaperFileName}";
+  wallpaper-file = "${assets}/${wallpaper_file_name}";
 
-  #
-  # Args
-  #
-  defaultArgs = {
+  default_args = {
     inherit
       nixos_install_version
       system_architecture
@@ -59,54 +42,56 @@ let
       inputs
       ;
   };
-in
-lib.nixosSystem {
-  modules = [
-    { system.nixos.label = "${lib.concatStringsSep "-" ecosystem}-${nixos_install_version}"; }
-    ./nixos-system-base.nix
+  base_modules = [
+    ../common
     ../host/${host}
     ./nixosconfigusers.nix
-  ]
-  ++ userConfigurations
-  ++ lib.optionals (!minimal_system) [
+  ];
+  user_configurations = lib.concatMap (
+    user:
+    let
+      user_configuration_file = ../user/${user};
+      user_home_manager_configuration_file = user_configuration_file + /home-manager;
+    in
+    [ user_configuration_file ]
+    ++ lib.optionals (!is_server_system && builtins.pathExists user_home_manager_configuration_file) [
+      user_home_manager_configuration_file
+    ]
+  ) users;
+  desktop_system_modules = lib.optionals (!is_server_system) [
     ../common/desktop
     inputs.home-manager.nixosModules.default
     ../modules/home-manager
-    ../modules/audio.nix
-    ../modules/bluetooth.nix
-    ../modules/power-management.nix
     ../modules/graphics
+    ../modules/virtualisation
+    ../modules/flatpak
+    ../modules/aagl
+  ];
+  ecosystem_modules = {
+    cosmic = [ ../ecosystem/cosmic ];
+    gnome = [ ../ecosystem/gnome ];
+    hypr = [ ../ecosystem/hypr ];
+    kde = [ ../ecosystem/kde ];
+    niri = [
+      inputs.noctalia.nixosModules.default
+      ../ecosystem/niri
+    ];
+    sway = [ ../ecosystem/sway ];
+  };
+  selected_ecosystem_modules = lib.concatMap (name: ecosystem_modules.${name} or [ ]) ecosystems;
+in
+lib.nixosSystem {
+  specialArgs = default_args // extra_args;
+  modules = [
+    {
+      system.nixos.label = "${
+        if is_server_system then "server" else lib.concatStringsSep "-" ecosystems
+      }-${nixos_install_version}";
+    }
   ]
-  ++ lib.concatMap (
-    ecosystem:
-    if ecosystem == "kde" then
-      [
-        ../ecosystem/kde
-      ]
-    else if ecosystem == "cosmic" then
-      [
-        ../ecosystem/cosmic
-      ]
-    else if ecosystem == "hypr" then
-      [
-        ../ecosystem/hypr
-      ]
-    else if ecosystem == "gnome" then
-      [
-        ../ecosystem/gnome
-      ]
-    else if ecosystem == "niri" then
-      [
-        inputs.noctalia.nixosModules.default
-        ../ecosystem/niri
-      ]
-    else if ecosystem == "sway" then
-      [
-        ../ecosystem/sway
-      ]
-    else
-      [ ]
-  ) ecosystem
-  ++ extraModules;
-  specialArgs = defaultArgs // extraArgs;
+  ++ base_modules
+  ++ user_configurations
+  ++ desktop_system_modules
+  ++ selected_ecosystem_modules
+  ++ extra_modules;
 }

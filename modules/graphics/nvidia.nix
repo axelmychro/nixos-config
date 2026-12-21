@@ -11,7 +11,10 @@
   };
 
   config = lib.mkIf config.modules.graphics.nvidia.enable {
-    services.xserver.videoDrivers = [ "nvidia" ];
+    services.xserver.videoDrivers = [
+      "modesetting"
+      "nvidia"
+    ];
     hardware.nvidia = {
       package = config.boot.kernelPackages.nvidiaPackages.stable;
       open = true;
@@ -22,8 +25,8 @@
           enableOffloadCmd = true; # nvidia-offload %command%
         };
 
-        intelBusId = lib.mkIf config.modules.graphics.intel.enable "PCI:0:2:0";
-        nvidiaBusId = "PCI:1:0:0";
+        intelBusId = "PCI:0@0:2:0";
+        nvidiaBusId = "PCI:1@0:0:0";
 
         sync.enable = false; # WARNING: only enable if you hate your laptop.
         reverseSync.enable = false; # WARNING: Please NEVER enable for a laptop.
