@@ -41,7 +41,10 @@
       sherlock
       maigret
     ];
-    programs.gnupg.agent.enable = true;
+    programs.gnupg.agent = {
+      enable = true;
+      pinentryPackage = pkgs.pinentry-all;
+    };
   };
   options.common.utilities.enable = lib.mkEnableOption "Common desktop utility packages.";
 }
