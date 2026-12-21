@@ -94,7 +94,7 @@
       enable = true;
       ai = {
         enable = true;
-        localhost.enable = true;
+        localhost.enable = false;
       };
     };
     games.enable = true;
