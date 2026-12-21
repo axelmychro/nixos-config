@@ -40,3 +40,11 @@ nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 - Nvidia discrete GPU
 - Ecosystem: [Cosmic DE](https://system76.com/cosmic)
 - Font: [Go Mono](https://github.com/golang/image/tree/master/font/gofont/ttfs) [Nerd Font](https://www.nerdfonts.com)
+
+## Development
+
+How to check the value of an option:
+
+```sh
+nix eval .#nixosConfigurations.$HOSTNAME.config.services.pipewire.enable
+```
