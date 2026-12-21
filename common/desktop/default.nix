@@ -1,8 +1,13 @@
 {
   imports = [
-    ./display-manager.nix
-
+    ## Hardware
+    ./audio.nix
+    ./bluetooth.nix
+    ./power-management.nix
     ./binary-compatibility.nix
+
+    ## Not hardware
+    ./display-manager.nix
     ./development.nix
     ./games.nix
     ./graphics.nix
@@ -86,24 +91,5 @@
         ];
       };
     };
-  };
-  common = {
-    binary_compatibility.enable = true;
-    development = {
-      qt.enable = true;
-      enable = true;
-      ai = {
-        enable = true;
-        localhost.enable = false;
-      };
-    };
-    games.enable = true;
-    graphics.enable = true;
-    gstreamer.enable = false;
-    internet.enable = true;
-    multimedia.enable = true;
-    office.enable = true;
-    terminal.enable = true;
-    utilities.enable = true;
   };
 }

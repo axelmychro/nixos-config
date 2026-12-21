@@ -1,9 +1,4 @@
-{
-  config,
-  nixos_install_version,
-  ...
-}:
-{
+{ config, nixos_install_version, ... }: {
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;

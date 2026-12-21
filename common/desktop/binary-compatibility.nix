@@ -5,6 +5,8 @@
   ...
 }:
 {
+  options.common.binary_compatibility.enable = lib.mkEnableOption "Binary compatibility.";
+
   config = lib.mkIf config.common.binary_compatibility.enable {
     environment = {
       # NOTE: This is to fix the missing libraries required by programs.
@@ -40,5 +42,4 @@
       };
     };
   };
-  options.common.binary_compatibility.enable = lib.mkEnableOption "Common binary compatibility options.";
 }

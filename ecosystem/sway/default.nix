@@ -3,16 +3,8 @@
     enable = true;
     wrapperFeatures.gtk = true;
   };
-  services = {
-    gnome.gnome-keyring.enable = true;
-    greetd = {
-      enable = false;
-      settings.default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd sway";
-        user = "greeter";
-      };
-    };
-  };
+  services.gnome.gnome-keyring.enable = true;
+
   security.pam.services = {
     greetd.enableGnomeKeyring = true;
     swaylock.enableGnomeKeyring = true;

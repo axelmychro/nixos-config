@@ -52,10 +52,6 @@
       system_architecture = "x86_64-linux";
       pkgs = inputs.nixpkgs.legacyPackages.${system_architecture};
       mkConfig = import ./lib/mkconfig.nix { inherit inputs; };
-
-      # Modules
-      graphics = ./modules/graphics;
-      virtual_machines = ./modules/virtualisation/virtual-machines.nix;
     in
     {
       apps.${system_architecture} =
@@ -146,7 +142,7 @@
           in
           mkConfig "prts" {
             inherit nixos_install_version system_architecture;
-            ecosystem = [
+            ecosystems = [
               # WARNING: KDE and Cosmic have a few issues if enabled together!
 
               #"cosmic"
@@ -157,12 +153,9 @@
               "sway"
             ];
             theme = "rose-pine-dawn";
-            extraModules = [
-              { nixpkgs.overlays = [ inputs.rust-overlay.overlays.default ]; }
-              graphics
-              virtual_machines
-              ./modules/index.nix
+            extra_modules = [
               {
+                nixpkgs.overlays = [ inputs.rust-overlay.overlays.default ];
                 modules = {
                   graphics = {
                     enable = true;
@@ -175,6 +168,30 @@
                   docker.enable = false;
                   podman.enable = true;
                   virtual_machines.enable = false;
+                };
+                common = {
+                  audio.enable = false;
+                  bluetooth.enable = false;
+                  power_management.enable = false;
+
+                  display_manager = "ly";
+                  binary_compatibility.enable = true;
+                  development = {
+                    enable = true;
+                    qt.enable = false;
+                    ai = {
+                      enable = true;
+                      localhost.enable = false;
+                    };
+                  };
+                  games.enable = true;
+                  graphics.enable = true;
+                  gstreamer.enable = false;
+                  internet.enable = true;
+                  multimedia.enable = true;
+                  office.enable = true;
+                  terminal.enable = true;
+                  utilities.enable = true;
                 };
               }
             ];

@@ -1,8 +1,6 @@
-{ config, pkgs, ... }:
-{
+{ config, pkgs, ... }: {
   services = {
     desktopManager.cosmic.enable = true;
-    displayManager.cosmic-greeter.enable = false;
     system76-scheduler.enable = false;
   };
   # HACK: For whatever reason, this "fixed" cosmic-screenshot not running.

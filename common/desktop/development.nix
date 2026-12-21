@@ -5,6 +5,14 @@
   ...
 }:
 {
+  options.common.development = {
+    enable = lib.mkEnableOption "Common desktop development options";
+    qt.enable = lib.mkEnableOption "Development environment with Qt Creator";
+    ai = {
+      enable = lib.mkEnableOption "AI in development.";
+      localhost.enable = lib.mkEnableOption "Host local LLM.";
+    };
+  };
   config = lib.mkIf config.common.development.enable {
     services = {
       postgresql = {
@@ -99,14 +107,6 @@
           upscayl
           video2x
         ];
-    };
-  };
-  options.common.development = {
-    enable = lib.mkEnableOption "Common desktop development options";
-    qt.enable = lib.mkEnableOption "Development environment with Qt Creator";
-    ai = {
-      enable = lib.mkEnableOption "AI in development.";
-      localhost.enable = lib.mkEnableOption "Host local LLM.";
     };
   };
 }
