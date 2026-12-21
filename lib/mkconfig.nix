@@ -74,7 +74,7 @@ lib.nixosSystem {
     ../modules/home-manager
     ../modules/audio.nix
     ../modules/bluetooth.nix
-    ./power
+    ../modules/power-management.nix
     ../modules/graphics
   ]
   ++ lib.concatMap (
