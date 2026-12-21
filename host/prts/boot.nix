@@ -1,5 +1,4 @@
-{ lib, assets, ... }:
-{
+{ assets, ... }: {
   boot.loader =
     let
       config_max = 2;
@@ -8,7 +7,7 @@
       efi.canTouchEfiVariables = true;
 
       systemd-boot = {
-        enable = lib.mkForce false;
+        enable = false;
         configurationLimit = config_max;
         consoleMode = "0";
       };
