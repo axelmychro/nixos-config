@@ -1,14 +1,8 @@
-{
-  lib,
-  config,
-  ...
-}:
-{
+{ lib, config, ... }: {
   config = lib.mkIf config.common.audio.enable {
     services.pipewire = {
       enable = true;
       audio.enable = true;
-
       wireplumber.enable = true;
       pulse.enable = true;
       alsa = {

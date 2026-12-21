@@ -57,15 +57,18 @@
       dns = "none";
     };
   };
-  services.openssh = {
-    enable = false;
-    openFirewall = true;
-    settings = {
-      AllowUsers = [ ];
-      KbdInteractiveAuthentication = false;
-      MaxAuthTries = 3;
-      PasswordAuthentication = false;
-      PermitRootLogin = "no";
+  services = {
+    pipewire.enable = false;
+    openssh = {
+      enable = false;
+      openFirewall = true;
+      settings = {
+        AllowUsers = [ ];
+        KbdInteractiveAuthentication = false;
+        MaxAuthTries = 3;
+        PasswordAuthentication = false;
+        PermitRootLogin = "no";
+      };
     };
   };
 
