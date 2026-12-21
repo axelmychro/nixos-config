@@ -1,6 +1,4 @@
-{ config, pkgs, ... }:
-{
-
+{ pkgs, ... }: {
   programs.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
@@ -8,7 +6,7 @@
   services = {
     gnome.gnome-keyring.enable = true;
     greetd = {
-      enable = !config.services.displayManager.sddm.enable;
+      enable = false;
       settings.default_session = {
         command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd sway";
         user = "greeter";
