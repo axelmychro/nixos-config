@@ -56,7 +56,7 @@
     {
       apps.${system_architecture} =
         let
-          refreshGit = ''
+          refresh-git = ''
             git reset
             git add --all
           '';
@@ -68,20 +68,20 @@
           })
           {
             build = ''
-              ${refreshGit}
+              ${refresh-git}
               nixos-rebuild --sudo boot --install-bootloader --flake .#$HOSTNAME
             '';
             check = ''
-              ${refreshGit}
+              ${refresh-git}
               nixos-rebuild --sudo dry-run --install-bootloader --flake .#$HOSTNAME
             '';
             run = ''
-              ${refreshGit}
+              ${refresh-git}
               nixos-rebuild --sudo switch --install-bootloader --flake .#$HOSTNAME
             '';
             update-flake = ''
               nix flake update
-              ${refreshGit}
+              ${refresh-git}
             '';
             clean = ''
               sudo nix-collect-garbage --delete-old
@@ -89,7 +89,7 @@
             '';
             upgrade-nixpkgs = ''
               nix-channel --update
-              ${refreshGit}
+              ${refresh-git}
             '';
             news = ''
               curl -Ls https://nixos.org/blog/announcements \
