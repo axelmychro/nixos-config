@@ -9,7 +9,6 @@ let
       "";
 in
 {
-  programs.kitty.enable = true;
   xdg.configFile."kitty/kitty.conf".text = ''
     hide_window_decorations titlebar-only
     font_family             GoMono Nerd Font

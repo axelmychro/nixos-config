@@ -72,7 +72,7 @@
         videoPlayer.program = "haruna";
         imageViewer.program = "loupe";
         calendar.program = "thunderbird";
-        terminalEmulator.program = "kitty";
+        terminalEmulator.program = "foot";
         textEditor.program = "zed";
       };
       imports = [

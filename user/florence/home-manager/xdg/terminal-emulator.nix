@@ -11,6 +11,11 @@ let
       entry = "Alacritty.desktop";
       package = pkgs.alacritty;
     };
+    foot = {
+      command = "foot";
+      entry = "foot.desktop";
+      package = pkgs.foot;
+    };
     ghostty = {
       command = "ghostty";
       entry = "com.mitchellh.ghostty.desktop";
@@ -31,9 +36,10 @@ in
       options = {
         program = lib.mkOption {
           type = lib.types.enum [
-            "kitty"
             "alacritty"
+            "foot"
             "ghostty"
+            "kitty"
           ];
           description = "Default terminal emulator.";
         };
