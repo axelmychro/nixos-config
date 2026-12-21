@@ -8,15 +8,10 @@
   options.common.binary_compatibility.enable = lib.mkEnableOption "Binary compatibility.";
 
   config = lib.mkIf config.common.binary_compatibility.enable {
-    environment = {
-      # NOTE: This is to fix the missing libraries required by programs.
-      #       They were not actually missing, the path to them were.
-      #sessionVariables.LD_LIBRARY_PATH = "$NIX_LD_LIBRARY_PATH";
-      systemPackages = with pkgs; [
-        binutils
-        steam-run
-      ];
-    };
+    environment.systemPackages = with pkgs; [
+      binutils
+      steam-run
+    ];
     programs = {
       nix-ld.enable = true;
       fuse = {
