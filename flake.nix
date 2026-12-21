@@ -183,16 +183,6 @@
               "priestess"
             ];
           };
-        prts-web = mkConfig "prts-web" {
-          users = [ "axelmychro" ];
-        };
-        pts-skia = mkConfig "pts-skia" {
-          ecosystem = "cosmic";
-          users = [
-            "axelmychro"
-            "priestess"
-          ];
-        };
       };
     };
 }
