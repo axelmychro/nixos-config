@@ -73,15 +73,15 @@
           {
             build = ''
               ${refreshGit}
-              nixos-rebuild --sudo boot --flake .#$HOSTNAME
+              nixos-rebuild --sudo boot --install-bootloader --flake .#$HOSTNAME
             '';
             check = ''
               ${refreshGit}
-              nixos-rebuild --sudo dry-run --flake .#$HOSTNAME
+              nixos-rebuild --sudo dry-run --install-bootloader --flake .#$HOSTNAME
             '';
             run = ''
               ${refreshGit}
-              nixos-rebuild --sudo switch --flake .#$HOSTNAME
+              nixos-rebuild --sudo switch --install-bootloader --flake .#$HOSTNAME
             '';
             update-flake = ''
               nix flake update
@@ -93,7 +93,6 @@
             '';
             upgrade-nixpkgs = ''
               nix-channel --update
-              nixos-rebuild --sudo switch --upgrade --flake .#$HOSTNAME
               ${refreshGit}
             '';
             news = ''
