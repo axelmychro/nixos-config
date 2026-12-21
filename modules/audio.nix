@@ -1,6 +1,6 @@
 {
   services.pipewire = {
-    enable = true;
+    enable = false;
     audio.enable = true;
 
     wireplumber.enable = true;

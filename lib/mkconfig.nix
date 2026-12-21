@@ -72,7 +72,7 @@ lib.nixosSystem {
     ../common/desktop
     inputs.home-manager.nixosModules.default
     ../modules/home-manager
-    ./audio
+    ../modules/audio.nix
     ./bluetooth
     ./power
     ../modules/graphics
