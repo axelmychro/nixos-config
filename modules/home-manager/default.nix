@@ -17,6 +17,7 @@
           extraPortals = config.xdg.portal.extraPortals;
         };
       }
+      ./lazygit.nix
     ];
   };
 }

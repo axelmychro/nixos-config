@@ -97,7 +97,6 @@
         ./hypr
         ./kitty
         ./konsole
-        ./lazygit
         ./nixcord
         ./oh-my-posh
         ./tmux
