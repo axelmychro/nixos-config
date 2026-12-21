@@ -68,6 +68,7 @@
           #postman
           #swi-prolog
           #k9s
+          just
         ]
         ++ lib.optionals config.common.development.qt.enable [
           qt6.qtbase
