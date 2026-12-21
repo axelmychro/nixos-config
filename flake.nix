@@ -178,11 +178,12 @@
                   binary_compatibility.enable = true;
                   development = {
                     enable = true;
-                    qt.enable = false;
                     ai = {
                       enable = true;
                       localhost.enable = false;
                     };
+                    sql.enable = false;
+                    qt.enable = false;
                   };
                   games.enable = true;
                   graphics.enable = true;

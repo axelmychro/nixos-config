@@ -8,7 +8,7 @@
 
     ## Not hardware
     ./display-manager.nix
-    ./development.nix
+    ./development
     ./games.nix
     ./graphics.nix
     ./gstreamer.nix
