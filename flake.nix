@@ -149,7 +149,7 @@
             ecosystem = [
               # WARNING: KDE and Cosmic have a few issues if enabled together!
 
-              "cosmic"
+              #"cosmic"
               #"gnome"
               #"hypr"
               #"kde"
