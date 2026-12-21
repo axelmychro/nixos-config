@@ -1,4 +1,6 @@
 { lib, config, ... }: {
+  options.common.audio.enable = lib.mkEnableOption "Desktop audio with pipewire.";
+
   config = lib.mkIf config.common.audio.enable {
     services.pipewire = {
       enable = true;
@@ -14,5 +16,4 @@
       jack.enable = false;
     };
   };
-  options.common.audio.enable = lib.mkEnableOption "Desktop audio (pipewire).";
 }
