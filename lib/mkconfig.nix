@@ -63,7 +63,7 @@ in
 lib.nixosSystem {
   modules = [
     { system.nixos.label = "${lib.concatStringsSep "-" ecosystem}-${nixos_install_version}"; }
-    ./system
+    ./nixos-system-base.nix
     ../host/${host}
     ./nixosconfigusers.nix
   ]
