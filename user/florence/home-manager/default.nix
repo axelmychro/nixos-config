@@ -54,7 +54,7 @@
     users.${user.name} = {
       home = {
         homeDirectory = user.home_dir;
-        sessionVariables.EDITOR = "${pkgs.neovim}/bin/nvim";
+        sessionVariables.EDITOR = "nvim";
 
         # NOTE: This is hardcoded because I like dawn pointer cursor.
         pointerCursor = {
