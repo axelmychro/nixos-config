@@ -91,7 +91,7 @@
         ./editorconfig
         ./fastfetch
         ./fish
-        ./git
+        ./git.nix
         ./glow
         ./hyfetch
         ./hypr
