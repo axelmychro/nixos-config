@@ -7,7 +7,7 @@
     ./binary-compatibility.nix
 
     ## Not hardware
-    ./display-manager.nix
+    ./display-manager
     ./development
     ./games.nix
     ./graphics.nix
