@@ -27,6 +27,7 @@
 
       # system information
       gparted
+      dmidecode
 
       # clipboaard manager
       wl-clipboard # useful "... | wl-copy" pipe
