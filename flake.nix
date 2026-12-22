@@ -170,9 +170,9 @@
                   virtual_machines.enable = false;
                 };
                 common = {
-                  audio.enable = false;
-                  bluetooth.enable = false;
-                  power_management.enable = false;
+                  audio.enable = true;
+                  bluetooth.enable = true;
+                  power_management.enable = true;
 
                   display_manager = "ly";
                   binary_compatibility.enable = true;

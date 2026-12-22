@@ -3,7 +3,7 @@
 
   config = lib.mkIf config.common.audio.enable {
     services.pipewire = {
-      enable = true;
+      enable = lib.mkForce true;
       audio.enable = true;
       wireplumber.enable = true;
       pulse.enable = true;
