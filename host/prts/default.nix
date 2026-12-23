@@ -1,5 +1,6 @@
 { pkgs, ... }: {
   imports = [
+    ./scripts
     ./hardware-configuration.nix
     ./boot.nix
   ];
