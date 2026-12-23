@@ -77,7 +77,6 @@
         ./noctalia
 
         ## Supplementary
-        ./kitty
         ./konsole
         ./nixcord
         ./oh-my-posh
