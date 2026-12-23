@@ -3,6 +3,7 @@
     ./fastfetch
     ./fish
     ./hypr
+    ./niri
     ./kitty
     ./cava.nix
     ./cmus.nix
