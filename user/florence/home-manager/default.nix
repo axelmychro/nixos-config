@@ -84,6 +84,7 @@
         ./noctalia
 
         # Supplementary
+        ./scripts
         ./cava
         ./cmus
         ./direnv
