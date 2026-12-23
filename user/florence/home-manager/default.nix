@@ -65,6 +65,7 @@
       };
       imports = [
         ## Modules
+        ./pkgs
         ./xdg
 
         ## Foundational
