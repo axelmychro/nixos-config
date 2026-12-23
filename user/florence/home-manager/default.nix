@@ -77,7 +77,6 @@
         ./noctalia
 
         ## Supplementary
-        ./hypr
         ./kitty
         ./konsole
         ./nixcord
