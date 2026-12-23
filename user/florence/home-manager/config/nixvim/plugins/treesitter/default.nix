@@ -6,6 +6,7 @@
       highlight.enable = true;
       folding.enable = false;
     };
+    treesitter-textobjects.enable = true;
     ts-autotag.enable = true;
   };
 }
