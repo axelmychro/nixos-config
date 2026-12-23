@@ -63,27 +63,18 @@
           size = 32;
         };
       };
-      defaultApplications = {
-        webBrowser.program = "brave-browser";
-        fileManager.program = "cosmic-files";
-        mailClient.program = "thunderbird";
-        audioPlayer.program = "amberol";
-        videoPlayer.program = "haruna";
-        imageViewer.program = "loupe";
-        calendar.program = "thunderbird";
-        terminalEmulator.program = "foot";
-        textEditor.program = "zed";
-      };
       imports = [
-        # Foundational
+        ## Modules
         ./xdg
+        ./scripts
+
+        ## Foundational
         ./stylix
         ./plasma-manager
         ./nixvim
         ./noctalia
 
-        # Supplementary
-        ./scripts
+        ## Supplementary
         ./cava
         ./cmus
         ./direnv
@@ -103,6 +94,17 @@
         ./zed
         ./zoxide
       ];
+      defaultApplications = {
+        webBrowser.program = "brave-browser";
+        fileManager.program = "cosmic-files";
+        mailClient.program = "thunderbird";
+        audioPlayer.program = "amberol";
+        videoPlayer.program = "haruna";
+        imageViewer.program = "loupe";
+        calendar.program = "thunderbird";
+        terminalEmulator.program = "foot";
+        textEditor.program = "zed";
+      };
       shells.commands_aliases =
         let
           eza_flags = "--long --git";
