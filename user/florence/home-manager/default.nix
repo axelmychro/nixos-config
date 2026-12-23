@@ -77,7 +77,6 @@
         ./noctalia
 
         ## Supplementary
-        ./hyfetch
         ./hypr
         ./kitty
         ./konsole

@@ -1,3 +1,0 @@
-{
-  programs.hyfetch.enable = true;
-}

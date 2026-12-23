@@ -1,5 +1,8 @@
 {
-  programs.fastfetch.enable = true;
+  programs = {
+    fastfetch.enable = true;
+    hyfetch.enable = true;
+  };
   xdg.configFile = {
     "fastfetch/config.jsonc".source = ./config.jsonc;
     "fastfetch/nix.txt".source = ./src/nix.txt;
