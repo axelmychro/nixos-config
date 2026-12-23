@@ -128,6 +128,9 @@
 
           lg = "lazygit";
           t = "tmux attach 2>/dev/null || tmux";
+
+          sanitise = "exiftool -All= -overwrite_original";
+
           # NOTE: Yazi already has a `y` alias.
         };
     };
