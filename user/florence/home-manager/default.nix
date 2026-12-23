@@ -77,7 +77,6 @@
         ./noctalia
 
         ## Supplementary
-        ./konsole
         ./nixcord
         ./oh-my-posh
         ./tmux
