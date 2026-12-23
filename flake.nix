@@ -174,7 +174,7 @@
                   bluetooth.enable = true;
                   power_management.enable = true;
 
-                  display_manager = "ly";
+                  display_manager = "tuigreet";
                   binary_compatibility.enable = true;
                   development = {
                     enable = true;
