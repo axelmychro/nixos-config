@@ -110,6 +110,9 @@
           eza_flags = "--long --git";
         in
         {
+          agc = "agy --continue";
+          occ = "opencode --continue";
+
           cfetch = "fastfetch --config ~/.config/fastfetch/cconf.json";
           clip = "wl-copy";
           clip-clear = "wl-copy --clear";
@@ -124,8 +127,7 @@
           lm = "eza ${eza_flags} --almost-all --sort=modified";
 
           lg = "lazygit";
-          occ = "opencode --continue";
-          t = "tmux attach 2>/dev/null; or tmux";
+          t = "tmux attach 2>/dev/null || tmux";
           # NOTE: Yazi already has a `y` alias.
         };
     };
