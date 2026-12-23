@@ -1,6 +1,7 @@
 {
   imports = [
     ./fastfetch
+    ./fish
     ./cava.nix
     ./cmus.nix
     ./direnv.nix

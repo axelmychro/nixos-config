@@ -76,8 +76,6 @@
         ./noctalia
 
         ## Supplementary
-        ./fish
-        ./glow
         ./hyfetch
         ./hypr
         ./kitty
