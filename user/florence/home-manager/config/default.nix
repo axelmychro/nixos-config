@@ -1,6 +1,7 @@
 {
   imports = [
-    ./git.nix
     ./cava.nix
+    ./cmus.nix
+    ./git.nix
   ];
 }

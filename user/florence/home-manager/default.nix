@@ -76,7 +76,6 @@
         ./noctalia
 
         ## Supplementary
-        ./cmus
         ./direnv
         ./editorconfig
         ./fastfetch
