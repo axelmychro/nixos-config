@@ -41,6 +41,10 @@ nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 - Ecosystem: [Cosmic DE](https://system76.com/cosmic)
 - Font: [Go Mono](https://github.com/golang/image/tree/master/font/gofont/ttfs) [Nerd Font](https://www.nerdfonts.com)
 
+### Flake Inputs
+
+- [Nixcord](https://github.com/4evy/nixcord)
+
 ## Development
 
 How to check the value of an option:
