@@ -76,7 +76,6 @@
         ./noctalia
 
         ## Supplementary
-        ./direnv
         ./editorconfig
         ./fastfetch
         ./fish
