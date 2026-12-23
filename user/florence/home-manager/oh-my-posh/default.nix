@@ -1,6 +1,6 @@
 _: {
   programs.oh-my-posh = {
-    enable = true;
+    enable = false;
     configFile = ./config.json;
   };
 }
