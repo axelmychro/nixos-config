@@ -76,7 +76,6 @@
         ./noctalia
 
         ## Supplementary
-        ./cava
         ./cmus
         ./direnv
         ./editorconfig

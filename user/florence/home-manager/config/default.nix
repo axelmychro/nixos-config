@@ -1,1 +1,6 @@
-{ imports = [ ./git.nix ]; }
+{
+  imports = [
+    ./git.nix
+    ./cava.nix
+  ];
+}
