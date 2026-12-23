@@ -65,6 +65,7 @@
       };
       imports = [
         ## Modules
+        ./config
         ./pkgs
         ./xdg
 
@@ -81,7 +82,6 @@
         ./editorconfig
         ./fastfetch
         ./fish
-        ./git.nix
         ./glow
         ./hyfetch
         ./hypr
