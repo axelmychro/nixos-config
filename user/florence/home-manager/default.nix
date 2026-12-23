@@ -66,7 +66,6 @@
       imports = [
         ## Modules
         ./xdg
-        ./scripts
 
         ## Foundational
         ./stylix
