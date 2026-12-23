@@ -13,6 +13,13 @@
         indent_style = "space";
         indent_size = 2;
       };
+      "*.{sh,bash}" = {
+        indent_style = "tab";
+        shell_variant = "posix";
+        simplify = true;
+        binary_next_line = true;
+        function_next_line = true;
+      };
     };
   };
 }

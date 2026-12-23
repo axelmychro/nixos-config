@@ -76,7 +76,6 @@
         ./noctalia
 
         ## Supplementary
-        ./editorconfig
         ./fastfetch
         ./fish
         ./glow
