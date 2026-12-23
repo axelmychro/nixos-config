@@ -6,10 +6,10 @@
         settings = {
           # https://www.lazyvim.org/plugins/formatting#conformnvim
           default_format_opts = {
-            async = false;
-            lsp_format = "fallback";
-            quiet = false;
             timeout_ms = 3000;
+            async = false;
+            quiet = false;
+            lsp_format = "fallback";
           };
           # https://github.com/stevearc/conform.nvim#setup
           format_on_save = {
@@ -23,8 +23,8 @@
     };
     keymaps = [
       {
-        action = "<cmd>lua require('conform').format({ format_injected_lang = true })<cr>";
         key = "<leader>cF";
+        action = "<cmd>lua require('conform').format({ format_injected_lang = true })<cr>";
         mode = [
           "n"
           "x"

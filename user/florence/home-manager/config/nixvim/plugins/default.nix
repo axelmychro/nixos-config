@@ -2,7 +2,7 @@
   imports = [
     ./coding.nix
     ./editor
-    ./formatting
+    ./formatting.nix
     ./lsp
     ./treesitter
     ./ui
