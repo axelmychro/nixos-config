@@ -12,6 +12,7 @@
           extraPortals = config.xdg.portal.extraPortals;
         };
       }
+      ./commands-aliases.nix
       ./git.nix
     ];
   };
