@@ -9,9 +9,8 @@
   ...
 }:
 {
-  programs.fish.enable = true;
   users.users.${user.name} = {
-    shell = pkgs.fish;
+    shell = pkgs.bash;
     extraGroups = [
       "video"
       "render"
