@@ -27,6 +27,7 @@
       constrict
       obsidian
       freetube
+      rstfmt
 
       r2modman
       gale
