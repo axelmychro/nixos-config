@@ -85,7 +85,6 @@
         ./noctalia
 
         # Supplementary
-        ./bash
         ./cava
         ./cmus
         ./direnv
