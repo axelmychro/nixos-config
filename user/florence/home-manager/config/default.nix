@@ -4,6 +4,7 @@
     ./fish
     ./hypr
     ./niri
+    ./nixcord
     ./kitty
     ./cava.nix
     ./cmus.nix

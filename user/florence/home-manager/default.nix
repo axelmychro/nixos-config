@@ -77,7 +77,6 @@
         ./noctalia
 
         ## Supplementary
-        ./nixcord
         ./oh-my-posh
         ./tmux
         ./yazi
