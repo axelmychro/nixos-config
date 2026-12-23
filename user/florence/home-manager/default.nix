@@ -27,6 +27,7 @@
       obsidian
       freetube
       rstfmt
+      leaf-markdown-viewer
 
       r2modman
       gale
