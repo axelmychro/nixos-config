@@ -76,7 +76,6 @@
         ./noctalia
 
         ## Supplementary
-        ./fastfetch
         ./fish
         ./glow
         ./hyfetch
