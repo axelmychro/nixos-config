@@ -103,6 +103,29 @@
         ./zed
         ./zoxide
       ];
+      shells.commands_aliases =
+        let
+          eza_flags = "--long --git";
+        in
+        {
+          cfetch = "fastfetch --config ~/.config/fastfetch/cconf.json";
+          clip = "wl-copy";
+          clip-clear = "wl-copy --clear";
+          del = "trash";
+
+          gdl = "gallery-dl";
+          sdl = "spotdl";
+          ydl = "yt-dlp";
+
+          l = "eza ${eza_flags} --almost-all --group-directories-first";
+          ll = "eza ${eza_flags}";
+          lm = "eza ${eza_flags} --almost-all --sort=modified";
+
+          lg = "lazygit";
+          occ = "opencode --continue";
+          t = "tmux attach 2>/dev/null; or tmux";
+          # NOTE: Yazi already has a `y` alias.
+        };
     };
   };
 }
