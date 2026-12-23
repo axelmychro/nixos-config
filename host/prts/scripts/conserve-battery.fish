@@ -1,4 +1,4 @@
-function conserve_battery
+function conserve-battery
     set fn conserve-battery
     set target_file /sys/bus/platform/drivers/ideapad_acpi/VPC2004:00/conservation_mode
 
