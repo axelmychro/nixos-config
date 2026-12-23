@@ -1,7 +1,7 @@
 {
   programs = {
     bash.initExtra = ''
-      ${builtins.readFile ./rollout.sh}
+      ${builtins.readFile ./rollout.bash}
     '';
     fish.interactiveShellInit = ''
       ${builtins.readFile ./rollout.fish}
