@@ -1,6 +1,6 @@
 {
   imports = [
-    ./coding
+    ./coding.nix
     ./editor
     ./formatting
     ./lsp

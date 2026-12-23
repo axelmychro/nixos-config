@@ -73,7 +73,6 @@
         ## Foundational
         ./stylix
         ./plasma-manager
-        ./nixvim
         ./noctalia
 
         ## Supplementary

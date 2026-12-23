@@ -5,6 +5,7 @@
     ./hypr
     ./niri
     ./nixcord
+    ./nixvim
     ./kitty
     ./cava.nix
     ./cmus.nix
