@@ -14,5 +14,6 @@
     ./direnv.nix
     ./editorconfig.nix
     ./git.nix
+    ./plasma-manager.nix
   ];
 }

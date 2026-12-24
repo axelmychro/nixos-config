@@ -72,7 +72,6 @@
 
         ## Foundational
         ./stylix
-        ./plasma-manager
 
         ## Supplementary
         ./tmux

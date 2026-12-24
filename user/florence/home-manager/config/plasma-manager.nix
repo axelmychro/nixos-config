@@ -10,14 +10,11 @@ let
     if theme == "rose-pine" then "org.kde.breezedark.desktop" else "org.kde.breeze.desktop";
 in
 {
-
   imports = [ inputs.plasma-manager.homeModules.plasma-manager ];
   programs.plasma = {
     enable = true;
     overrideConfig = true;
-
     session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
-
     workspace = {
       inherit lookAndFeel;
       cursor = {
@@ -41,19 +38,9 @@ in
         family = "GoMono Nerd Font";
         pointSize = 12;
       in
-      lib.genAttrs
-        [
-          "general"
-          "fixedWidth"
-          "small"
-          "toolbar"
-          "menu"
-          "windowTitle"
-        ]
-        (_: {
-          inherit family pointSize;
-        });
-
+      lib.genAttrs [ "general" "fixedWidth" "small" "toolbar" "menu" "windowTitle" ] (_: {
+        inherit family pointSize;
+      });
     input.mice = [
       {
         vendorId = "046d";
