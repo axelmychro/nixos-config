@@ -1,3 +1,7 @@
+{ lib, ... }:
+let
+  inherit (lib) mkDefault;
+in
 {
   imports = [
     ## Hardware
@@ -18,78 +22,17 @@
     ./terminal.nix
     ./utilities.nix
   ];
+  common = {
+    development = {
+      enable = mkDefault true;
+      ai = {
+        enable = mkDefault true;
+        localhost.enable = mkDefault false;
+      };
+    };
+  };
   xdg.portal = {
     enable = true;
     wlr.enable = true;
-    config = {
-      common.default = [
-        "gtk"
-      ];
-      cosmic = {
-        default = [
-          "cosmic"
-          "gtk"
-        ];
-        "org.freedesktop.impl.portal.Secret" = [
-          "gnome-keyring"
-        ];
-      };
-      kde = {
-        default = [
-          "kde"
-          "gtk"
-        ];
-        "org.freedesktop.impl.portal.Secret" = [
-          "kwallet"
-        ];
-      };
-      gnome = {
-        default = [
-          "gnome"
-          "gtk"
-        ];
-        "org.freedesktop.impl.portal.Secret" = [
-          "gnome-keyring"
-        ];
-      };
-      hyprland = {
-        default = [
-          "hyprland"
-          "gtk"
-        ];
-        "org.freedesktop.impl.portal.Secret" = [
-          "gnome-keyring"
-        ];
-      };
-      sway = {
-        default = [
-          "gtk"
-        ];
-        "org.freedesktop.impl.portal.Screenshot" = [
-          "wlr"
-        ];
-        "org.freedesktop.impl.portal.ScreenCast" = [
-          "wlr"
-        ];
-        "org.freedesktop.impl.portal.Secret" = [
-          "gnome-keyring"
-        ];
-      };
-      pantheon = {
-        default = [
-          "pantheon"
-          "gtk"
-        ];
-        "org.freedesktop.impl.portal.Secret" = [
-          "gnome-keyring"
-        ];
-      };
-      x-cinnamon = {
-        default = [
-          "xapp"
-          "gtk"
-        ];
-      };
-    };
   };
 }
