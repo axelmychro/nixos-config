@@ -15,9 +15,6 @@ in
     prefix = "C-z";
     keyMode = "vi";
     focusEvents = true;
-
-    extraConfig = ''
-      set-option -g status-style ${status_style}
-    '';
+    extraConfig = "set-option -g status-style ${status_style} ";
   };
 }

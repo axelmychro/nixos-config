@@ -16,5 +16,6 @@
     ./git.nix
     ./plasma-manager.nix
     ./stylix.nix
+    ./tmux.nix
   ];
 }

@@ -71,7 +71,6 @@
         ./xdg
 
         ## Supplementary
-        ./tmux
         ./yazi
         ./zed
         ./zoxide
