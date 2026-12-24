@@ -7,6 +7,7 @@
     ./nixcord
     ./nixvim
     ./noctalia
+    ./oh-my-posh
     ./kitty
     ./cava.nix
     ./cmus.nix

@@ -75,7 +75,6 @@
         ./plasma-manager
 
         ## Supplementary
-        ./oh-my-posh
         ./tmux
         ./yazi
         ./zed
