@@ -81,9 +81,9 @@
         video_player.program = "haruna";
         image_viewer.program = "loupe";
         calendar.program = "thunderbird";
+        terminal_emulator.program = "foot";
       };
       defaultApplications = {
-        terminalEmulator.program = "foot";
         textEditor.program = "zed";
       };
       shells.commands_aliases =

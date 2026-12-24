@@ -35,5 +35,6 @@ in
     ./video-player.nix
     ./image-viewer.nix
     ./calendar.nix
+    ./terminal-emulator.nix
   ];
 }

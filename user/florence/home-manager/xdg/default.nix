@@ -21,7 +21,6 @@ in
 {
   imports = [
     ./default-applications
-    ./terminal-emulator.nix
     ./text-editor.nix
   ];
   xdg = {
@@ -38,8 +37,8 @@ in
         "inode/directory" = config.default_applications.file_manager.entry;
         "x-scheme-handler/mailto" = config.default_applications.mail_client.entry;
         "text/calendar" = config.default_applications.calendar.entry;
-        "application/x-terminal-emulator" = config.defaultApplications.terminalEmulator.entry;
-        "x-scheme-handler/terminal" = config.defaultApplications.terminalEmulator.entry;
+        "application/x-terminal-emulator" = config.default_applications.terminal_emulator.entry;
+        "x-scheme-handler/terminal" = config.default_applications.terminal_emulator.entry;
         "application/x-zerosize" = config.defaultApplications.textEditor.entry;
         "text/plain" = config.defaultApplications.textEditor.entry;
       }
