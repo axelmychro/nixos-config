@@ -102,7 +102,8 @@
           lm = "eza ${eza_flags} --almost-all --sort=modified";
 
           lg = "lazygit";
-          t = "tmux attach 2>/dev/null || tmux";
+          t = "tmux attach 2>/dev/null || rollout";
+          tkill = "tmux kill-server";
 
           sanitise = "exiftool -All= -overwrite_original";
 
