@@ -75,6 +75,9 @@
   ## Programs
 
   programs = {
+    bash.enable = lib.mkDefault true;
+    fish.enable = lib.mkDefault true;
+    zsh.enable = lib.mkDefault true;
     git = {
       enable = lib.mkDefault true;
       config = {
