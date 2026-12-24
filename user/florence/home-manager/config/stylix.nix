@@ -8,13 +8,11 @@
 }:
 {
   imports = [ inputs.stylix.homeModules.stylix ];
-
   config = {
     stylix = {
       enable = false;
       autoEnable = false;
       base16Scheme = "${pkgs.base16-schemes}/share/themes/${theme}.yaml";
-
       fonts = {
         serif = config.stylix.fonts.monospace;
         sansSerif = config.stylix.fonts.monospace;
@@ -27,12 +25,10 @@
           name = "Noto Color Emoji";
         };
       };
-
       targets = {
         # NOTE: Disabled targets were tested
         #       and found to be unpleasant to look at
         #       or that I already themed them manually.
-
         btop.enable = true;
         cava.enable = false;
         # Nixcord NOTE: Light styles fail to affect white texts.
@@ -50,11 +46,9 @@
         zed.enable = false;
       };
     };
-
     home.file = lib.mkIf config.stylix.enable {
       ".gtkrc-2.0".force = true;
     };
-
     xdg.configFile = lib.mkIf config.stylix.enable {
       "gtk-3.0/settings.ini".force = true;
       "gtk-4.0/settings.ini".force = true;

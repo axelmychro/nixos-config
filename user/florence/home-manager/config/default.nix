@@ -15,5 +15,6 @@
     ./editorconfig.nix
     ./git.nix
     ./plasma-manager.nix
+    ./stylix.nix
   ];
 }

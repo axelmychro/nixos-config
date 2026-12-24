@@ -70,9 +70,6 @@
         ./pkgs
         ./xdg
 
-        ## Foundational
-        ./stylix
-
         ## Supplementary
         ./tmux
         ./yazi
