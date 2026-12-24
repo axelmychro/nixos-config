@@ -29,5 +29,6 @@ in
   };
   imports = [
     ./web-browser.nix
+    ./file-manager.nix
   ];
 }

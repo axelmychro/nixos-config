@@ -223,7 +223,6 @@ in
 {
   imports = [
     ./default-applications
-    ./file-manager.nix
     ./mail-client.nix
     ./audio-player.nix
     ./video-player.nix
@@ -238,7 +237,7 @@ in
     mimeApps = {
       enable = true;
       defaultApplications = {
-        "inode/directory" = config.defaultApplications.fileManager.entry;
+        "inode/directory" = config.default_applications.file_manager.entry;
         "application/xhtml+xml" = config.default_applications.web_browser.entry;
         "text/html" = config.default_applications.web_browser.entry;
         "x-scheme-handler/chrome" = config.default_applications.web_browser.entry;

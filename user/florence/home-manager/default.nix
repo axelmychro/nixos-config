@@ -75,11 +75,11 @@
       ];
       default_applications = {
         web_browser.program = "brave";
+        file_manager.program = "cosmic-files";
+        mail_client.program = "thunderbird";
+        audio_player.program = "amberol";
       };
       defaultApplications = {
-        fileManager.program = "cosmic-files";
-        mailClient.program = "thunderbird";
-        audioPlayer.program = "amberol";
         videoPlayer.program = "haruna";
         imageViewer.program = "loupe";
         calendar.program = "thunderbird";
