@@ -223,7 +223,6 @@ in
 {
   imports = [
     ./default-applications
-    ./mail-client.nix
     ./audio-player.nix
     ./video-player.nix
     ./image-viewer.nix
@@ -243,7 +242,7 @@ in
         "x-scheme-handler/chrome" = config.default_applications.web_browser.entry;
         "x-scheme-handler/http" = config.default_applications.web_browser.entry;
         "x-scheme-handler/https" = config.default_applications.web_browser.entry;
-        "x-scheme-handler/mailto" = config.defaultApplications.mailClient.entry;
+        "x-scheme-handler/mailto" = config.default_applications.mail_client.entry;
         "text/calendar" = config.defaultApplications.calendar.entry;
         "application/x-terminal-emulator" = config.defaultApplications.terminalEmulator.entry;
         "x-scheme-handler/terminal" = config.defaultApplications.terminalEmulator.entry;
