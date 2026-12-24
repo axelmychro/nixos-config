@@ -19,10 +19,7 @@ let
   );
 in
 {
-  imports = [
-    ./default-applications
-    ./text-editor.nix
-  ];
+  imports = [ ./default-applications ];
   xdg = {
     configFile."mimeapps.list".force = true;
     enable = true;
@@ -39,8 +36,8 @@ in
         "text/calendar" = config.default_applications.calendar.entry;
         "application/x-terminal-emulator" = config.default_applications.terminal_emulator.entry;
         "x-scheme-handler/terminal" = config.default_applications.terminal_emulator.entry;
-        "application/x-zerosize" = config.defaultApplications.textEditor.entry;
-        "text/plain" = config.defaultApplications.textEditor.entry;
+        "application/x-zerosize" = config.default_applications.text_editor.entry;
+        "text/plain" = config.default_applications.text_editor.entry;
       }
       // audio_app
       // video_app

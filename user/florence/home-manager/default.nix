@@ -82,9 +82,7 @@
         image_viewer.program = "loupe";
         calendar.program = "thunderbird";
         terminal_emulator.program = "foot";
-      };
-      defaultApplications = {
-        textEditor.program = "zed";
+        text_editor.program = "zed";
       };
       shells.commands_aliases =
         let

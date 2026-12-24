@@ -36,5 +36,6 @@ in
     ./image-viewer.nix
     ./calendar.nix
     ./terminal-emulator.nix
+    ./text-editor.nix
   ];
 }
