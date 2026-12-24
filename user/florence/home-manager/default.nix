@@ -71,7 +71,6 @@
         ./xdg
 
         ## Supplementary
-        ./yazi
         ./zed
         ./zoxide
       ];

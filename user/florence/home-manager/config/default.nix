@@ -17,5 +17,6 @@
     ./plasma-manager.nix
     ./stylix.nix
     ./tmux.nix
+    ./yazi.nix
   ];
 }
