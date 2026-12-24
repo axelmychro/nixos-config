@@ -5,6 +5,7 @@
       enable = true;
       inlayHints = true;
     };
-    lspconfig.enable = true;
+    # NOTE:: Enabling will throw error.
+    lspconfig.enable = false;
   };
 }
