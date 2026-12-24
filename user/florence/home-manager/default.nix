@@ -65,13 +65,9 @@
         };
       };
       imports = [
-        ## Modules
         ./config
         ./pkgs
         ./xdg
-
-        ## Supplementary
-        ./zed
       ];
       default_applications = {
         web_browser.program = "brave";

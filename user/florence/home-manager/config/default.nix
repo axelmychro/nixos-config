@@ -18,5 +18,6 @@
     ./stylix.nix
     ./tmux.nix
     ./yazi.nix
+    ./zed
   ];
 }
