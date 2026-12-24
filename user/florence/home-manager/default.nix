@@ -73,8 +73,10 @@
         ## Supplementary
         ./zed
       ];
+      default_applications = {
+        web_browser.program = "brave";
+      };
       defaultApplications = {
-        webBrowser.program = "brave-browser";
         fileManager.program = "cosmic-files";
         mailClient.program = "thunderbird";
         audioPlayer.program = "amberol";

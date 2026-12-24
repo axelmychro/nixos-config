@@ -27,5 +27,7 @@ in
     );
     default = { };
   };
-  imports = [ ./web-browser.nix ];
+  imports = [
+    ./web-browser.nix
+  ];
 }

@@ -222,7 +222,7 @@ let
 in
 {
   imports = [
-    ./web-browser.nix
+    ./default-applications
     ./file-manager.nix
     ./mail-client.nix
     ./audio-player.nix
@@ -239,11 +239,11 @@ in
       enable = true;
       defaultApplications = {
         "inode/directory" = config.defaultApplications.fileManager.entry;
-        "application/xhtml+xml" = config.defaultApplications.webBrowser.entry;
-        "text/html" = config.defaultApplications.webBrowser.entry;
-        "x-scheme-handler/chrome" = config.defaultApplications.webBrowser.entry;
-        "x-scheme-handler/http" = config.defaultApplications.webBrowser.entry;
-        "x-scheme-handler/https" = config.defaultApplications.webBrowser.entry;
+        "application/xhtml+xml" = config.default_applications.web_browser.entry;
+        "text/html" = config.default_applications.web_browser.entry;
+        "x-scheme-handler/chrome" = config.default_applications.web_browser.entry;
+        "x-scheme-handler/http" = config.default_applications.web_browser.entry;
+        "x-scheme-handler/https" = config.default_applications.web_browser.entry;
         "x-scheme-handler/mailto" = config.defaultApplications.mailClient.entry;
         "text/calendar" = config.defaultApplications.calendar.entry;
         "application/x-terminal-emulator" = config.defaultApplications.terminalEmulator.entry;

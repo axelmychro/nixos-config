@@ -18,14 +18,14 @@ let
       package = pkgs.google-chrome;
     };
   };
-  selected = web_browsers.${cfg.web_browser.program};
+  default_web_browser = web_browsers.${cfg.web_browser.program};
 in
 {
   config = {
     default_applications.web_browser = {
-      command = selected.command;
-      entry = selected.entry;
+      command = default_web_browser.command;
+      entry = default_web_browser.entry;
     };
-    home.packages = [ selected.package ];
+    home.packages = [ default_web_browser.package ];
   };
 }
