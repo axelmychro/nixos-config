@@ -475,10 +475,7 @@
           "x"
         ];
         key = "<leader>cf";
-        action.__raw = ''
-          function()
-          end
-        '';
+        action = "<cmd>lua require('conform').format()<cr>";
         options = {
           desc = "Format";
         };
