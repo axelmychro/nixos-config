@@ -263,7 +263,7 @@
       # taken from runtime/lua/_editor.lua
       {
         mode = "n";
-        key = "<leader>ur";
+        key = "<Esc>";
         action = "<Cmd>nohlsearch<Bar>diffupdate<Bar>normal! <C-L><CR>";
         options = {
           desc = "Redraw / Clear hlsearch / Diff Update";
