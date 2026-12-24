@@ -1,74 +1,5 @@
 { config, ... }:
 let
-  audio_mimetype = [
-    "application/ogg"
-    "application/x-cue"
-    "application/x-ogg"
-    "audio/aac"
-    "audio/ac3"
-    "audio/amr"
-    "audio/amr-wb"
-    "audio/annodex"
-    "audio/basic"
-    "audio/flac"
-    "audio/midi"
-    "audio/mobile-xmf"
-    "audio/mp2"
-    "audio/mp3"
-    "audio/mp4"
-    "audio/mpeg"
-    "audio/ogg"
-    "audio/prs.sid"
-    "audio/usac"
-    "audio/vnd.audible.aax"
-    "audio/vnd.audible.aaxc"
-    "audio/vnd.dts"
-    "audio/vnd.dts.hd"
-    "audio/vnd.rn-realaudio"
-    "audio/vnd.wave"
-    "audio/webm"
-    "audio/x-adpcm"
-    "audio/x-aifc"
-    "audio/x-aiff"
-    "audio/x-amzxml"
-    "audio/x-ape"
-    "audio/x-dff"
-    "audio/x-dsf"
-    "audio/x-flac+ogg"
-    "audio/x-gsm"
-    "audio/x-iriver-pla"
-    "audio/x-it"
-    "audio/x-m4b"
-    "audio/x-m4r"
-    "audio/x-matroska"
-    "audio/x-minipsf"
-    "audio/x-mo3"
-    "audio/x-mod"
-    "audio/x-mpegurl"
-    "audio/x-ms-asx"
-    "audio/x-ms-wma"
-    "audio/x-musepack"
-    "audio/x-opus+ogg"
-    "audio/x-pn-audibleaudio"
-    "audio/x-psf"
-    "audio/x-psflib"
-    "audio/x-riff"
-    "audio/x-s3m"
-    "audio/x-scpls"
-    "audio/x-speex"
-    "audio/x-speex+ogg"
-    "audio/x-stm"
-    "audio/x-tak"
-    "audio/x-tta"
-    "audio/x-voc"
-    "audio/x-vorbis+ogg"
-    "audio/x-wavpack"
-    "audio/x-wavpack-correction"
-    "audio/x-xi"
-    "audio/x-xm"
-    "audio/x-xmf"
-    "x-content/audio-cdda"
-  ];
   video_mimetype = [
     "video/3gpp"
     "video/3gpp2"
@@ -216,14 +147,15 @@ let
         value = app;
       }) mimetypes
     );
-  audio_app = genAppAttrs config.defaultApplications.audioPlayer.entry audio_mimetype;
+  audio_app = genAppAttrs config.default_applications.audio_player.entry (
+    import ./mimetypes/audio.nix
+  );
   video_app = genAppAttrs config.defaultApplications.videoPlayer.entry video_mimetype;
   image_app = genAppAttrs config.defaultApplications.imageViewer.entry image_mimetype;
 in
 {
   imports = [
     ./default-applications
-    ./audio-player.nix
     ./video-player.nix
     ./image-viewer.nix
     ./calendar.nix

@@ -31,5 +31,6 @@ in
     ./web-browser.nix
     ./file-manager.nix
     ./mail-client.nix
+    ./audio-player.nix
   ];
 }
