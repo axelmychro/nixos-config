@@ -72,7 +72,6 @@
 
         ## Supplementary
         ./zed
-        ./zoxide
       ];
       defaultApplications = {
         webBrowser.program = "brave-browser";
