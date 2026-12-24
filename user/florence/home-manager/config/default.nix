@@ -6,6 +6,7 @@
     ./niri
     ./nixcord
     ./nixvim
+    ./noctalia
     ./kitty
     ./cava.nix
     ./cmus.nix

@@ -73,7 +73,6 @@
         ## Foundational
         ./stylix
         ./plasma-manager
-        ./noctalia
 
         ## Supplementary
         ./oh-my-posh
