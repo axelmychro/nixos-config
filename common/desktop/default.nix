@@ -29,6 +29,11 @@ in
         enable = mkDefault true;
         localhost.enable = mkDefault false;
       };
+      sql = {
+        enable = mkDefault true;
+        postgres.enable = mkDefault false;
+      };
+      qt.enable = mkDefault false;
     };
   };
   xdg.portal = {
