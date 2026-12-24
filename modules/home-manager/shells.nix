@@ -7,6 +7,9 @@
   config.programs = {
     bash = {
       enable = true;
+      # BUG: Enabling completion means that if you enter bash from fish,
+      #      it will throw a `shopt` error and PS1 will be broken.
+      enableCompletion = false;
       shellAliases = config.shells.commands_aliases;
     };
     zsh = {
