@@ -1,11 +1,9 @@
-{ pkgs, ... }:
-{
+{ pkgs, ... }: {
   home.packages = with pkgs; [
     prettier
     rustywind
     astro-language-server
   ];
-
   programs.nixvim = {
     plugins = {
       lsp.servers = {
@@ -16,7 +14,6 @@
         vue_ls.enable = true;
         tailwindcss.enable = true;
       };
-
       conform-nvim.settings.formatters_by_ft = {
         html = [
           "prettier"
@@ -26,23 +23,16 @@
           "prettier"
           "rustywind"
         ];
-        # JS {
         javascript = [
           "prettier"
           "rustywind"
         ];
-        json = [
-          "prettier"
-        ];
-        jsonc = [
-          "prettier"
-        ];
+        json = [ "prettier" ];
+        jsonc = [ "prettier" ];
         typescript = [
           "prettier"
           "rustywind"
         ];
-        # }
-        # React {
         javascriptreact = [
           "prettier"
           "rustywind"
@@ -51,7 +41,6 @@
           "prettier"
           "rustywind"
         ];
-        # }
         vue = [
           "prettier"
           "rustywind"

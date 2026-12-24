@@ -1,11 +1,12 @@
 {
   imports = [
-    ./coding.nix
     ./editor
-    ./formatting.nix
+    ./lang
     ./lsp
-    ./treesitter.nix
     ./ui
     ./util
+    ./coding.nix
+    ./formatting.nix
+    ./treesitter.nix
   ];
 }

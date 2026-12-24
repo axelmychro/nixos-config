@@ -9,7 +9,6 @@ if (inputs ? nixvim) then
       inputs.nixvim.homeModules.default
       ./config
       ./plugins
-      ./lang/index.nix
     ];
     programs.nixvim = {
       enable = true;
