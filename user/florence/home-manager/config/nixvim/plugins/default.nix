@@ -4,9 +4,9 @@
     ./lang
     ./lsp
     ./ui
-    ./util
     ./coding.nix
     ./formatting.nix
     ./treesitter.nix
+    ./util.nix
   ];
 }

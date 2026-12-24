@@ -1,7 +1,7 @@
 {
   programs.nixvim = {
     plugins = {
-      cord.enable = false;
+      cord.enable = true;
       persistence.enable = true;
     };
     keymaps = [
