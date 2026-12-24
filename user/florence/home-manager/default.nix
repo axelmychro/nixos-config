@@ -80,9 +80,9 @@
         audio_player.program = "amberol";
         video_player.program = "haruna";
         image_viewer.program = "loupe";
+        calendar.program = "thunderbird";
       };
       defaultApplications = {
-        calendar.program = "thunderbird";
         terminalEmulator.program = "foot";
         textEditor.program = "zed";
       };

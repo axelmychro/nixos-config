@@ -34,5 +34,6 @@ in
     ./audio-player.nix
     ./video-player.nix
     ./image-viewer.nix
+    ./calendar.nix
   ];
 }

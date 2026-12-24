@@ -1,6 +1,5 @@
 { config, ... }:
 let
-
   genAppAttrs =
     app: mimetypes:
     builtins.listToAttrs (
@@ -22,7 +21,6 @@ in
 {
   imports = [
     ./default-applications
-    ./calendar.nix
     ./terminal-emulator.nix
     ./text-editor.nix
   ];
@@ -39,7 +37,7 @@ in
         "x-scheme-handler/https" = config.default_applications.web_browser.entry;
         "inode/directory" = config.default_applications.file_manager.entry;
         "x-scheme-handler/mailto" = config.default_applications.mail_client.entry;
-        "text/calendar" = config.defaultApplications.calendar.entry;
+        "text/calendar" = config.default_applications.calendar.entry;
         "application/x-terminal-emulator" = config.defaultApplications.terminalEmulator.entry;
         "x-scheme-handler/terminal" = config.defaultApplications.terminalEmulator.entry;
         "application/x-zerosize" = config.defaultApplications.textEditor.entry;
