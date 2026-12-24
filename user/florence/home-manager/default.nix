@@ -10,7 +10,7 @@
 }:
 {
   users.users.${user.name} = {
-    shell = pkgs.bash;
+    shell = pkgs.fish;
     extraGroups = [
       "video"
       "render"
