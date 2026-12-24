@@ -1,108 +1,6 @@
 { config, ... }:
 let
-  image_mimetype = [
-    "image/apng   "
-    "image/astc"
-    "image/avif"
-    "image/bmp"
-    "image/cgm"
-    "image/dpx"
-    "image/emf"
-    "image/g3fax"
-    "image/gif"
-    "image/heif"
-    "image/ief"
-    "image/jp2"
-    "image/jpeg"
-    "image/jpm"
-    "image/jpx"
-    "image/jxl"
-    "image/jxr"
-    "image/ktx"
-    "image/ktx2"
-    "image/openraster"
-    "image/png"
-    "image/qoi"
-    "image/rle"
-    "image/svg+xml"
-    "image/svg+xml-compressed"
-    "image/tiff"
-    "image/vnd.adobe.photoshop"
-    "image/vnd.djvu"
-    "image/vnd.djvu+multipage"
-    "image/vnd.dwg"
-    "image/vnd.dxf"
-    "image/vnd.microsoft.icon"
-    "image/vnd.ms-modi"
-    "image/vnd.rn-realpix"
-    "image/vnd.wap.wbmp"
-    "image/vnd.zbrush.pcx"
-    "image/webp"
-    "image/wmf"
-    "image/x-3ds"
-    "image/x-adobe-dng"
-    "image/x-applix-graphics"
-    "image/x-bzeps"
-    "image/x-canon-cr2"
-    "image/x-canon-cr3"
-    "image/x-canon-crw"
-    "image/x-cmu-raster"
-    "image/x-compressed-xcf"
-    "image/x-dcraw"
-    "image/x-dds"
-    "image/x-dib"
-    "image/x-eps"
-    "image/x-exr"
-    "image/x-fpx"
-    "image/x-fuji-raf"
-    "image/x-gimp-gbr"
-    "image/x-gimp-gih"
-    "image/x-gimp-pat"
-    "image/x-gzeps"
-    "image/x-icns"
-    "image/x-ilbm"
-    "image/x-jng"
-    "image/x-jp2-codestream"
-    "image/x-kodak-dcr"
-    "image/x-kodak-k25"
-    "image/x-kodak-kdc"
-    "image/x-lwo"
-    "image/x-lws"
-    "image/x-macpaint"
-    "image/x-minolta-mrw"
-    "image/x-msod"
-    "image/x-niff"
-    "image/x-nikon-nef"
-    "image/x-nikon-nrw"
-    "image/x-olympus-orf"
-    "image/x-panasonic-rw"
-    "image/x-panasonic-rw2"
-    "image/x-pentax-pef"
-    "image/x-photo-cd"
-    "image/x-pict"
-    "image/x-portable-anymap"
-    "image/x-portable-bitmap"
-    "image/x-portable-graymap"
-    "image/x-portable-pixmap"
-    "image/x-quicktime"
-    "image/x-rgb"
-    "image/x-sgi"
-    "image/x-sigma-x3f"
-    "image/x-skencil"
-    "image/x-sony-arw"
-    "image/x-sony-sr2"
-    "image/x-sony-srf"
-    "image/x-sun-raster"
-    "image/x-tga"
-    "image/x-tiff-multipage"
-    "image/x-win-bitmap"
-    "image/x-xbitmap"
-    "image/x-xcf"
-    "image/x-xcursor"
-    "image/x-xfig"
-    "image/x-xpixmap"
-    "image/x-xwindowdump"
-  ];
+
   genAppAttrs =
     app: mimetypes:
     builtins.listToAttrs (
@@ -117,12 +15,13 @@ let
   video_app = genAppAttrs config.default_applications.video_player.entry (
     import ./mimetypes/video.nix
   );
-  image_app = genAppAttrs config.defaultApplications.imageViewer.entry image_mimetype;
+  image_app = genAppAttrs config.default_applications.image_viewer.entry (
+    import ./mimetypes/image.nix
+  );
 in
 {
   imports = [
     ./default-applications
-    ./image-viewer.nix
     ./calendar.nix
     ./terminal-emulator.nix
     ./text-editor.nix
@@ -133,12 +32,12 @@ in
     mimeApps = {
       enable = true;
       defaultApplications = {
-        "inode/directory" = config.default_applications.file_manager.entry;
         "application/xhtml+xml" = config.default_applications.web_browser.entry;
         "text/html" = config.default_applications.web_browser.entry;
         "x-scheme-handler/chrome" = config.default_applications.web_browser.entry;
         "x-scheme-handler/http" = config.default_applications.web_browser.entry;
         "x-scheme-handler/https" = config.default_applications.web_browser.entry;
+        "inode/directory" = config.default_applications.file_manager.entry;
         "x-scheme-handler/mailto" = config.default_applications.mail_client.entry;
         "text/calendar" = config.defaultApplications.calendar.entry;
         "application/x-terminal-emulator" = config.defaultApplications.terminalEmulator.entry;

@@ -33,5 +33,6 @@ in
     ./mail-client.nix
     ./audio-player.nix
     ./video-player.nix
+    ./image-viewer.nix
   ];
 }
