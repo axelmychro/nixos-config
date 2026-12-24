@@ -4,7 +4,7 @@
     ./editor
     ./formatting.nix
     ./lsp
-    ./treesitter
+    ./treesitter.nix
     ./ui
     ./util
   ];
