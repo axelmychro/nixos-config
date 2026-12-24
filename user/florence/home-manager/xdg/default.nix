@@ -1,41 +1,5 @@
 { config, ... }:
 let
-  video_mimetype = [
-    "video/3gpp"
-    "video/3gpp2"
-    "video/annodex"
-    "video/dv"
-    "video/isivideo"
-    "video/mj2"
-    "video/mlt-playlist"
-    "video/mp2t"
-    "video/mp4"
-    "video/mpeg"
-    "video/ogg"
-    "video/quicktime"
-    "video/vnd.avi"
-    "video/vnd.mpegurl"
-    "video/vnd.radgamettools.bink"
-    "video/vnd.radgamettools.smacker"
-    "video/vnd.rn-realvideo"
-    "video/vnd.vivo"
-    "video/vnd.youtube.yt"
-    "video/wavelet"
-    "video/webm"
-    "video/x-anim"
-    "video/x-flic"
-    "video/x-flv"
-    "video/x-javafx"
-    "video/x-matroska"
-    "video/x-matroska-3d"
-    "video/x-mjpeg"
-    "video/x-mng"
-    "video/x-ms-wmv"
-    "video/x-nsv"
-    "video/x-ogm+ogg"
-    "video/x-sgi-movie"
-    "video/x-theora+ogg"
-  ];
   image_mimetype = [
     "image/apng   "
     "image/astc"
@@ -150,13 +114,14 @@ let
   audio_app = genAppAttrs config.default_applications.audio_player.entry (
     import ./mimetypes/audio.nix
   );
-  video_app = genAppAttrs config.defaultApplications.videoPlayer.entry video_mimetype;
+  video_app = genAppAttrs config.default_applications.video_player.entry (
+    import ./mimetypes/video.nix
+  );
   image_app = genAppAttrs config.defaultApplications.imageViewer.entry image_mimetype;
 in
 {
   imports = [
     ./default-applications
-    ./video-player.nix
     ./image-viewer.nix
     ./calendar.nix
     ./terminal-emulator.nix

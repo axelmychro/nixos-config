@@ -78,9 +78,9 @@
         file_manager.program = "cosmic-files";
         mail_client.program = "thunderbird";
         audio_player.program = "amberol";
+        video_player.program = "haruna";
       };
       defaultApplications = {
-        videoPlayer.program = "haruna";
         imageViewer.program = "loupe";
         calendar.program = "thunderbird";
         terminalEmulator.program = "foot";

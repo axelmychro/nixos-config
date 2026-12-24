@@ -32,5 +32,6 @@ in
     ./file-manager.nix
     ./mail-client.nix
     ./audio-player.nix
+    ./video-player.nix
   ];
 }
