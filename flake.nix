@@ -176,15 +176,6 @@
 
                   display_manager = "sdm";
                   binary_compatibility.enable = true;
-                  development = {
-                    enable = true;
-                    ai = {
-                      enable = true;
-                      localhost.enable = false;
-                    };
-                    sql.enable = false;
-                    qt.enable = false;
-                  };
                   games.enable = true;
                   graphics.enable = true;
                   gstreamer.enable = false;

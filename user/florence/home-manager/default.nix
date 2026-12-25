@@ -12,8 +12,8 @@
   users.users.${user.name} = {
     shell = pkgs.fish;
     extraGroups = [
-      "video"
-      "render"
+      #"video"
+      #"render"
       "docker"
       "libvirtd"
     ];
