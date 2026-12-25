@@ -177,7 +177,6 @@
                   display_manager = "sdm";
                   binary_compatibility.enable = true;
                   games.enable = true;
-                  internet.enable = true;
                   multimedia.enable = true;
                 };
               }

@@ -14,7 +14,6 @@ in
     ./display-manager
     ./development
     ./games.nix
-    ./internet.nix
     ./multimedia.nix
   ];
   common = {

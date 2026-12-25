@@ -5,6 +5,7 @@
     ## General
     flatpak
     telegram-desktop
+    localsend
     zoom-us
     anki
     calcurse
@@ -21,6 +22,12 @@
     pup
     wiremix
     fastfetch
+
+    ## Internet
+    librewolf
+    tor-browser
+    proton-vpn
+    qbittorrent
 
     ## Media
     audacity
