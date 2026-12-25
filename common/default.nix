@@ -16,7 +16,6 @@
 
   ## Main
 
-  system.stateVersion = lib.mkDefault nixos_install_version;
   boot.kernelPackages = lib.mkDefault pkgs.linuxKernel.packages.linux_6_18;
 
   nix = {
