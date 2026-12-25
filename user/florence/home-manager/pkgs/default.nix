@@ -3,6 +3,7 @@
   programs.rollout.enable = lib.mkDefault true;
   home.packages = with pkgs; [
     ## General
+    flatpak
     telegram-desktop
     zoom-us
     calcurse

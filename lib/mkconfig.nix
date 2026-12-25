@@ -64,7 +64,6 @@ let
     ../modules/home-manager
     ../modules/graphics
     ../modules/virtualisation
-    ../modules/flatpak
     ../modules/aagl
   ];
   ecosystem_modules = {
