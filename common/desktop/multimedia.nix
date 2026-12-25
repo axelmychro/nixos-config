@@ -8,6 +8,8 @@ let
   inherit (lib) mkEnableOption mkIf;
 in
 {
+  options.common.multimedia.enable = mkEnableOption "Common desktop multimedia options.";
+
   config = mkIf config.common.multimedia.enable {
     environment.systemPackages = with pkgs; [
       ffmpeg
@@ -20,5 +22,4 @@ in
     };
     services.tumbler.enable = true;
   };
-  options.common.multimedia.enable = mkEnableOption "Common desktop multimedia options.";
 }
