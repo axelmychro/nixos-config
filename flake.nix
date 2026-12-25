@@ -3,6 +3,7 @@
     A rolling release flake for my workstation.
     Like a phoenix, cry and rise up from the ash!
   '';
+
   nixConfig = {
     extra-substituters = [
       "https://noctalia.cachix.org"
@@ -15,6 +16,7 @@
       "ezkea.cachix.org-1:ioBmUbJTZIKsHmWWXPe1FSFbeVe+afhfgqgTSNd34eI="
     ];
   };
+
   inputs = {
     git-hooks.url = "github:cachix/git-hooks.nix";
 
@@ -129,7 +131,7 @@
             ecosystems = [
               # WARNING: KDE and Cosmic have a few issues if enabled together!
 
-              #"cosmic"
+              "cosmic"
               #"gnome"
               #"hypr"
               #"kde"
@@ -149,8 +151,8 @@
                       enable_cuda = false;
                     };
                   };
-                  docker.enable = false;
-                  podman.enable = true;
+                  docker.enable = true;
+                  podman.enable = false;
                   virtual_machines.enable = false;
                 };
                 common.display_manager = "sdm";
