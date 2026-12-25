@@ -7,13 +7,6 @@
 {
   # Common System Configuration
 
-  imports = [ ./sql ];
-
-  common.sql = {
-    enable = lib.mkDefault true;
-    postgres.enable = lib.mkDefault false;
-  };
-
   ## Main
 
   boot.kernelPackages = lib.mkDefault pkgs.linuxKernel.packages.linux_6_18;

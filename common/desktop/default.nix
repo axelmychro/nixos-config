@@ -10,6 +10,7 @@
     ./display-manager
     ./games.nix
     ./multimedia.nix
+    ./sql
   ];
   environment.systemPackages = with pkgs; [
     btop
