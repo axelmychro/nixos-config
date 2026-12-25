@@ -1,34 +1,47 @@
-{ config, lib, ... }:
+{
+  config,
+  inputs,
+  lib,
+  ...
+}:
 let
-  inherit (lib) mkOption;
+  inherit (lib)
+    mkDefault
+    mkIf
+    mkMerge
+    mkOption
+    ;
   inherit (lib.types) enum;
-  cfg = config.common.display_manager;
-  gnome_enabled = config.services.desktopManager.gnome.enable;
-  cosmic_enabled = config.services.desktopManager.cosmic.enable;
 in
 {
-  imports = [ ./sdm.nix ];
+  imports = [ inputs.silentSDDM.nixosModules.default ];
   options.common.display_manager = mkOption {
     type = enum [
       "cosmic-greeter"
       "gdm"
       "sdm"
     ];
-    default =
-      if gnome_enabled then
-        "gdm"
-      else if cosmic_enabled then
-        "cosmic-greeter"
-      else
-        "sdm";
+    default = "sdm";
     example = "sdm";
     description = "Select the system display manager.";
   };
-  config.services.displayManager =
-    if gnome_enabled then
-      { gdm.enable = true; }
-    else if (cosmic_enabled && cfg != "sdm") then
-      { cosmic-greeter.enable = true; }
-    else
-      { sddm.enable = true; };
+  config =
+    let
+      cfg = config.common.display_manager;
+      gnomeEnabled = config.services.desktopManager.gnome.enable;
+      cosmicEnabled = config.services.desktopManager.cosmic.enable;
+    in
+    mkMerge [
+      (mkIf gnomeEnabled { common.display_manager = mkDefault "gdm"; })
+      (mkIf (cosmicEnabled && !gnomeEnabled) { common.display_manager = mkDefault "cosmic-greeter"; })
+      (mkIf (cfg == "cosmic-greeter") { services.displayManager.cosmic-greeter.enable = true; })
+      (mkIf (cfg == "gdm") { services.displayManager.gdm.enable = true; })
+      (mkIf (cfg == "sdm") {
+        services.displayManager.sddm = {
+          enable = true;
+          wayland.enable = true;
+        };
+        programs.silentSDDM.enable = true;
+      })
+    ];
 }
