@@ -23,6 +23,42 @@
     wiremix
     fastfetch
 
+    ## AI
+    aichat
+
+    ### Code
+    opencode
+    crush
+    claude-code
+    codex
+    antigravity-ide
+    antigravity-cli
+
+    ### Generative
+    # BUG: I'd rather open upscayl through the terminal.
+    upscayl
+    video2x
+
+    ## Devel
+    gcc
+    just
+    lua
+    python3
+    uv
+
+    ### Runtime & Package Managers
+    nodejs
+    pnpm
+    bun
+
+    ### IDE
+    vscodium
+    postman
+
+    ### Etc.
+    k9s
+    swi-prolog
+
     ## Internet
     librewolf
     tor-browser

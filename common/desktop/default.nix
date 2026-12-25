@@ -1,8 +1,4 @@
-{ lib, pkgs, ... }:
-let
-  inherit (lib) mkDefault;
-in
-{
+{ pkgs, ... }: {
   imports = [
     ## Hardware
     ./audio.nix
@@ -12,19 +8,9 @@ in
 
     ## Not hardware
     ./display-manager
-    ./development
     ./games.nix
     ./multimedia.nix
   ];
-  common = {
-    development = {
-      enable = mkDefault true;
-      ai = {
-        enable = mkDefault true;
-        localhost.enable = mkDefault false;
-      };
-    };
-  };
   environment.systemPackages = with pkgs; [
     btop
     fd
