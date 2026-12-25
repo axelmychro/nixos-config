@@ -23,8 +23,7 @@ in
 {
   config = {
     default_applications.audio_player = {
-      command = default_audio_player.command;
-      entry = default_audio_player.entry;
+      inherit (default_audio_player) command entry;
     };
     home.packages = [ default_audio_player.package ];
     services.amberol.enable = cfg.program == "amberol";

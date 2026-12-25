@@ -23,8 +23,7 @@ in
 {
   config = {
     default_applications.web_browser = {
-      command = default_web_browser.command;
-      entry = default_web_browser.entry;
+      inherit (default_web_browser) command entry;
     };
     home.packages = [ default_web_browser.package ];
   };

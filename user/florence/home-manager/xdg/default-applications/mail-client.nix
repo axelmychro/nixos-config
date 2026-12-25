@@ -18,8 +18,7 @@ in
 {
   config = {
     default_applications.mail_client = {
-      command = default_mail_client.command;
-      entry = default_mail_client.entry;
+      inherit (default_mail_client) command entry;
     };
     home.packages = [ default_mail_client.package ];
     programs.thunderbird.enable = cfg.program == "thunderbird";

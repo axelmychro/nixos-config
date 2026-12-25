@@ -22,8 +22,9 @@ in
 {
   config = {
     default_applications = {
-      video_player.command = default_video_player.command;
-      video_player.entry = default_video_player.entry;
+      video_player = {
+        inherit (default_video_player) command entry;
+      };
     };
     home.packages = [ default_video_player.package ];
   };

@@ -27,9 +27,8 @@ let
 in
 {
   config = {
-    default_applications = {
-      terminal_emulator.command = default_terminal_emulator.command;
-      terminal_emulator.entry = default_terminal_emulator.entry;
+    default_applications.terminal_emulator = {
+      inherit (default_terminal_emulator) command entry;
     };
     home.packages = [ default_terminal_emulator.package ];
     programs.kitty.enable = config.default_applications.terminal_emulator.program == "kitty";

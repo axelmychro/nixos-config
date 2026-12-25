@@ -16,9 +16,8 @@ let
 in
 {
   config = {
-    default_applications = {
-      calendar.command = default_calendar.command;
-      calendar.entry = default_calendar.entry;
+    default_applications.calendar = {
+      inherit (default_calendar) command entry;
     };
     home.packages = [ default_calendar.package ];
   };

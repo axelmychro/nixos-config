@@ -29,8 +29,7 @@ in
 {
   config = {
     default_applications.file_manager = {
-      command = default_file_manager.command;
-      entry = default_file_manager.entry;
+      inherit (default_file_manager) command entry;
     };
     home.packages = default_file_manager.package;
   };

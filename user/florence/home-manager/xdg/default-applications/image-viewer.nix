@@ -22,8 +22,7 @@ in
 {
   config = {
     default_applications.image_viewer = {
-      command = default_image_viewer.command;
-      entry = default_image_viewer.entry;
+      inherit (default_image_viewer) command entry;
     };
     home.packages = [ default_image_viewer.package ];
   };

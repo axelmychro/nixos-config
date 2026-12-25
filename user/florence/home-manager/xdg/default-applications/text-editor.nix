@@ -21,9 +21,8 @@ let
 in
 {
   config = {
-    default_applications = {
-      text_editor.command = default_text_editor.command;
-      text_editor.entry = default_text_editor.entry;
+    default_applications.text_editor = {
+      inherit (default_text_editor) command entry;
     };
     home.packages = [ default_text_editor.package ];
     programs.zed-editor.enable = config.default_applications.text_editor.program == "zed";
