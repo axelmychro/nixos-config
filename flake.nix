@@ -3,7 +3,6 @@
     A rolling release flake for my workstation.
     Like a phoenix, cry and rise up from the ash!
   '';
-
   nixConfig = {
     extra-substituters = [
       "https://noctalia.cachix.org"
@@ -16,7 +15,6 @@
       "ezkea.cachix.org-1:ioBmUbJTZIKsHmWWXPe1FSFbeVe+afhfgqgTSNd34eI="
     ];
   };
-
   inputs = {
     git-hooks.url = "github:cachix/git-hooks.nix";
 
@@ -56,10 +54,8 @@
     {
       apps.${system_architecture} =
         let
-          refresh-git = ''
-            git reset
-            git add --all
-          '';
+          refresh-git = "git reset; git add --all";
+          nixos-rebuild = "nixos-rebuild --sudo --install-bootloader";
         in
         builtins.mapAttrs
           (name: script: {
@@ -69,15 +65,15 @@
           {
             build = ''
               ${refresh-git}
-              nixos-rebuild --sudo boot --install-bootloader --flake .#$HOSTNAME
+              ${nixos-rebuild} boot --flake .#$HOSTNAME
             '';
             check = ''
               ${refresh-git}
-              nixos-rebuild --sudo dry-run --install-bootloader --flake .#$HOSTNAME
+              ${nixos-rebuild} dry-run --flake .#$HOSTNAME
             '';
             run = ''
               ${refresh-git}
-              nixos-rebuild --sudo switch --install-bootloader --flake .#$HOSTNAME
+              ${nixos-rebuild} switch --flake .#$HOSTNAME
             '';
             update-flake = ''
               nix flake update
@@ -87,10 +83,7 @@
               sudo nix-collect-garbage --delete-old
               sudo nix store optimise
             '';
-            upgrade-nixpkgs = ''
-              nix-channel --update
-              ${refresh-git}
-            '';
+            upgrade-channel = "nix-channel --update";
             news = ''
               curl -Ls https://nixos.org/blog/announcements \
               	| pup 'h1, h2 text{}' \
@@ -100,21 +93,12 @@
             default = "nix run .#run";
           };
       checks.${system_architecture}.pre-commit-check = inputs.git-hooks.lib.${system_architecture}.run {
-        hooks = {
-          deadnix = {
-            enable = true;
-            files = "\\.nix$";
-          };
-          nixfmt = {
-            enable = true;
-            files = "\\.nix$";
-          };
-          statix = {
-            enable = true;
-            files = "\\.nix$";
-          };
-        };
         src = ./.;
+        hooks = {
+          deadnix.enable = true;
+          nixfmt.enable = true;
+          statix.enable = true;
+        };
       };
       devShells.${system_architecture}.default =
         let
@@ -124,7 +108,7 @@
           inherit shellHook;
           buildInputs = enabledPackages;
         };
-      formatter =
+      formatter.${system_architecture} =
         let
           config = self.checks.${system_architecture}.pre-commit-check.config;
           inherit (config) package configFile;
