@@ -14,7 +14,6 @@ in
     ./display-manager
     ./development
     ./games.nix
-    ./gstreamer.nix
     ./internet.nix
     ./multimedia.nix
   ];
