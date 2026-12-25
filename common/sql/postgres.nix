@@ -1,10 +1,10 @@
 { lib, config, ... }:
 let
-  inherit (lib) mkIf;
+  inherit (lib) mkEnableOption mkIf;
 in
 {
-  options.common.development.sql.postgres.enable = lib.mkEnableOption "PostgreSQL database.";
-  config = mkIf config.common.development.sql.postgres.enable {
+  options.common.sql.postgres.enable = mkEnableOption "PostgreSQL database.";
+  config = mkIf config.common.sql.postgres.enable {
     services = {
       postgresql = {
         enable = true;

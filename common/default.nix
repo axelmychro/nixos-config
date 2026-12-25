@@ -7,6 +7,13 @@
 {
   # Common System Configuration
 
+  imports = [ ./sql ];
+
+  common.sql = {
+    enable = lib.mkDefault true;
+    postgres.enable = lib.mkDefault false;
+  };
+
   ## Main
 
   system.stateVersion = lib.mkDefault nixos_install_version;
