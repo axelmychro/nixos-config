@@ -1,5 +1,11 @@
-{ lib, config, ... }: {
-  config = lib.mkIf config.common.power_management.enable {
+{ lib, config, ... }:
+let
+  inherit (lib) mkEnableOption mkIf;
+in
+{
+  options.common.power_management.enable = mkEnableOption "Power management.";
+
+  config = mkIf config.common.power_management.enable {
     services = {
       thermald.enable = true;
       upower = {
@@ -13,5 +19,4 @@
       power-profiles-daemon.enable = true;
     };
   };
-  options.common.power_management.enable = lib.mkEnableOption "Power management.";
 }

@@ -1,15 +1,13 @@
-{
-  lib,
-  pkgs,
-  nixos_install_version,
-  ...
-}:
+{ lib, pkgs, ... }:
+let
+  inherit (lib) mkDefault;
+in
 {
   # Common System Configuration
 
   ## Main
 
-  boot.kernelPackages = lib.mkDefault pkgs.linuxKernel.packages.linux_6_18;
+  boot.kernelPackages = mkDefault pkgs.linuxKernel.packages.linux_6_18;
 
   nix = {
     gc = {
@@ -27,7 +25,7 @@
       ];
     };
   };
-  nixpkgs.config.allowUnfree = lib.mkForce true;
+  nixpkgs.config.allowUnfree = true;
 
   ## Network
 
@@ -56,29 +54,26 @@
       dns = "none";
     };
   };
-  services = {
-    pipewire.enable = false;
-    openssh = {
-      enable = false;
-      openFirewall = true;
-      settings = {
-        AllowUsers = [ ];
-        KbdInteractiveAuthentication = false;
-        MaxAuthTries = 3;
-        PasswordAuthentication = false;
-        PermitRootLogin = "no";
-      };
+  services.openssh = {
+    enable = mkDefault false;
+    openFirewall = true;
+    settings = {
+      AllowUsers = [ ];
+      KbdInteractiveAuthentication = false;
+      MaxAuthTries = 3;
+      PasswordAuthentication = false;
+      PermitRootLogin = "no";
     };
   };
 
   ## Programs
 
   programs = {
-    bash.enable = lib.mkDefault true;
-    fish.enable = lib.mkDefault true;
-    zsh.enable = lib.mkDefault true;
+    bash.enable = mkDefault true;
+    fish.enable = mkDefault true;
+    zsh.enable = mkDefault true;
     git = {
-      enable = lib.mkDefault true;
+      enable = mkDefault true;
       config = {
         alias = {
           co = "checkout";
@@ -95,23 +90,8 @@
       };
     };
     vim = {
-      enable = lib.mkDefault true;
-      defaultEditor = lib.mkDefault true;
+      enable = mkDefault true;
+      defaultEditor = mkDefault true;
     };
-  };
-  environment.shellAliases = {
-    ".." = "cd ..";
-    "..." = "cd ../..";
-    c = "cd";
-    e = "$EDITOR";
-    g = "git";
-    l = "ls -Ahl";
-    lm = "ls -Ahlt";
-    md = "mkdir -p";
-    nc = "cd ~/nixos-config";
-    nsh = "nix-shell";
-    s = "sudo";
-    sue = "sudoedit";
-    x = "sync; clear; exec $SHELL";
   };
 }

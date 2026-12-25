@@ -4,8 +4,13 @@
   config,
   ...
 }:
+let
+  inherit (lib) mkEnableOption mkIf;
+in
 {
-  config = lib.mkIf config.common.games.enable {
+  options.common.games.enable = mkEnableOption "Wine, Proton, Steam.";
+
+  config = mkIf config.common.games.enable {
     environment.systemPackages = with pkgs; [
       steamcmd
 
@@ -22,5 +27,4 @@
       gamemode.enable = true;
     };
   };
-  options.common.games.enable = lib.mkEnableOption "Wine, Proton, Steam.";
 }

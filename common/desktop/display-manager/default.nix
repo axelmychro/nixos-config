@@ -1,6 +1,6 @@
 { config, lib, ... }:
 let
-  inherit (lib) mkForce mkIf mkOption;
+  inherit (lib) mkOption;
   inherit (lib.types) enum;
   cfg = config.common.display_manager;
   gnome_enabled = config.services.desktopManager.gnome.enable;
@@ -24,9 +24,11 @@ in
     example = "sdm";
     description = "Select the system display manager.";
   };
-  config.services.displayManager = {
-    cosmic-greeter.enable = cosmic_enabled;
-    gdm.enable = mkIf gnome_enabled (mkForce true);
-    sddm.enable = cfg == "sdm";
-  };
+  config.services.displayManager =
+    if gnome_enabled then
+      { gdm.enable = true; }
+    else if (cosmic_enabled && cfg != "sdm") then
+      { cosmic-greeter.enable = true; }
+    else
+      { sddm.enable = true; };
 }

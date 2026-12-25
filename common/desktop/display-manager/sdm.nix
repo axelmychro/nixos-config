@@ -5,15 +5,21 @@
   ...
 }:
 let
+  inherit (lib) mkIf mkMerge optional;
   inputs_have_silent_sddm = inputs ? silentSDDM;
 in
 {
-  imports = lib.optional inputs_have_silent_sddm inputs.silentSDDM.nixosModules.default;
+  imports = optional inputs_have_silent_sddm inputs.silentSDDM.nixosModules.default;
 
-  config = lib.mkMerge [
-    { services.displayManager.sddm.wayland.enable = true; }
+  config = mkMerge [
+    {
+      services.displayManager.sddm = {
+        enable = true;
+        wayland.enable = true;
+      };
+    }
 
-    (lib.mkIf inputs_have_silent_sddm {
+    (mkIf inputs_have_silent_sddm {
       programs.silentSDDM =
         let
           sddm_bg_file_name = "amiya.mp4";
