@@ -180,7 +180,6 @@
                   gstreamer.enable = false;
                   internet.enable = true;
                   multimedia.enable = true;
-                  office.enable = true;
                 };
               }
             ];

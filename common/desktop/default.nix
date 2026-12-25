@@ -17,7 +17,6 @@ in
     ./gstreamer.nix
     ./internet.nix
     ./multimedia.nix
-    ./office.nix
   ];
   common = {
     development = {

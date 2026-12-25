@@ -3,6 +3,8 @@
   programs.rollout.enable = lib.mkDefault true;
   home.packages = with pkgs; [
     ## General
+    telegram-desktop
+    zoom-us
     calcurse
     constrict
     freetube
@@ -39,6 +41,8 @@
     wvkbd
 
     ## Documents
+    libreoffice
+    zathura
     pandoc
     obsidian
     mousepad # text editor
