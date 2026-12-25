@@ -153,16 +153,7 @@
                   podman.enable = true;
                   virtual_machines.enable = false;
                 };
-                common = {
-                  audio.enable = true;
-                  bluetooth.enable = true;
-                  power_management.enable = true;
-
-                  display_manager = "sdm";
-                  binary_compatibility.enable = true;
-                  games.enable = true;
-                  multimedia.enable = true;
-                };
+                common.display_manager = "sdm";
               }
             ];
             users = [

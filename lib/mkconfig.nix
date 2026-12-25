@@ -60,6 +60,18 @@ let
   ) users;
   desktop_system_modules = lib.optionals (!is_server_system) [
     ../common/desktop
+    {
+      common = {
+        audio.enable = true;
+        bluetooth.enable = true;
+        power_management.enable = true;
+
+        ## Not hardware
+        binary_compatibility.enable = true;
+        games.enable = true;
+        multimedia.enable = true;
+      };
+    }
     inputs.home-manager.nixosModules.default
     ../modules/home-manager
     ../modules/graphics
