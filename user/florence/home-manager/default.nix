@@ -70,7 +70,9 @@
           eza_flags = "--long --git";
         in
         {
+          e = "$EDITOR";
           agc = "agy --continue";
+          crc = "crush --continue";
           occ = "opencode --continue";
 
           cfetch = "fastfetch --config ~/.config/fastfetch/cconf.json";
