@@ -6,6 +6,7 @@
     flatpak
     telegram-desktop
     zoom-us
+    anki
     calcurse
     constrict
     freetube
@@ -22,13 +23,29 @@
     fastfetch
 
     ## Media
+    audacity
+    eartag
+    easyeffects
+    #haruna
+    kdePackages.kdenlive
+
+    ### Image
+    imagemagick
+    gradia
+    loupe
+    snapshot
+
+    ### Download
+    gallery-dl
+    spotdl
+    yt-dlp
+
+    ### Create
     aseprite
     blender
     gimp
-    gradia
     inkscape
     krita
-    loupe
     unityhub
 
     ## Auth

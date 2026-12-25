@@ -4,38 +4,21 @@
   config,
   ...
 }:
+let
+  inherit (lib) mkEnableOption mkIf;
+in
 {
-  config = lib.mkIf config.common.multimedia.enable {
+  config = mkIf config.common.multimedia.enable {
     environment.systemPackages = with pkgs; [
       ffmpeg
       ffmpegthumbnailer
-      yt-dlp
-      gallery-dl
-      spotdl
-      anki
-
-      # Capturer
-      snapshot
-
-      # Audio
-      #amberol
-      eartag
-      easyeffects
-      audacity
-
-      # Image
-      imagemagick
-
-      # Video
-      #haruna
-      kdePackages.kdenlive
     ];
-    services.tumbler.enable = true;
     programs.obs-studio = {
-      package = pkgs.obs-studio.override { cudaSupport = true; };
-      enableVirtualCamera = true;
       enable = true;
+      enableVirtualCamera = true;
+      package = pkgs.obs-studio.override { cudaSupport = true; };
     };
+    services.tumbler.enable = true;
   };
-  options.common.multimedia.enable = lib.mkEnableOption "Common desktop multimedia packages.";
+  options.common.multimedia.enable = mkEnableOption "Common desktop multimedia options.";
 }
