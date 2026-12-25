@@ -16,7 +16,6 @@
 
       # NOTE: Should be home packages.
 
-      #github-cli
       #zed-editor
       #vscodium
       #python3
