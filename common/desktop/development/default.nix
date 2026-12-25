@@ -7,7 +7,6 @@
 {
   imports = [
     ./ai
-    ./qt.nix
   ];
   options.common.development.enable = lib.mkEnableOption "Common desktop development environment.";
   config = lib.mkIf config.common.development.enable {

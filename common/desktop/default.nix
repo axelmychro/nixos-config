@@ -23,7 +23,6 @@ in
         enable = mkDefault true;
         localhost.enable = mkDefault false;
       };
-      qt.enable = mkDefault false;
     };
   };
   environment.systemPackages = with pkgs; [

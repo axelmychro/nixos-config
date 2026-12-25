@@ -12,6 +12,7 @@
           extraPortals = config.xdg.portal.extraPortals;
         };
       }
+      ./qt.nix
       ./shells.nix
       ./vcs.nix
     ];
