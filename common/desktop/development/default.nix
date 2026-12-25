@@ -10,7 +10,6 @@
   ];
   options.common.development.enable = lib.mkEnableOption "Common desktop development environment.";
   config = lib.mkIf config.common.development.enable {
-    programs.tmux.enable = true;
     environment.systemPackages = with pkgs; [
       gcc
 

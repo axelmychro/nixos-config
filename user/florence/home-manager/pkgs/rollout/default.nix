@@ -13,6 +13,7 @@ let
     mkOption
     ;
   inherit (lib.types) str;
+  inherit (lib.lists) optional;
 in
 {
   options.programs.rollout = {
@@ -25,16 +26,11 @@ in
   };
 
   config = mkIf cfg.enable {
+    programs.tmux.enable = true;
     home.packages = [
       (pkgs.writeShellApplication {
         name = "rollout";
-        runtimeInputs = with pkgs; [
-          btop
-          cava
-          cmus
-          tmux
-          wiremix
-        ];
+        runtimeInputs = optional (!config.programs.tmux.enable) (with pkgs; [ tmux ]);
         text = ''
           session="${escapeShellArg cfg.session_name}"
           ${builtins.readFile ./default.bash}
