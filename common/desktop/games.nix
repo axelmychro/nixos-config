@@ -9,23 +9,18 @@
     environment.systemPackages = with pkgs; [
       steamcmd
 
-      # Winery
+      ## Winery
       protonplus
-      wineWow64Packages.stable
+      wineWow64Packages.stable # support both 32- and 64-bit applications
       winetricks
-
-      # Launcher
-      heroic
-      osu-lazer-bin
-      prismlauncher
     ];
-    programs.steam = {
-      # NOTE: Millenium has a hash mismatch as of 19-11-2026.
-
-      package = pkgs.steamWithMillennium;
-      enable = true;
+    programs = {
+      steam = {
+        enable = true;
+        package = pkgs.steamWithMillennium;
+      };
+      gamemode.enable = true;
     };
-    programs.gamemode.enable = true;
   };
-  options.common.games.enable = lib.mkEnableOption "Common desktop games options.";
+  options.common.games.enable = lib.mkEnableOption "Wine, Proton, Steam.";
 }

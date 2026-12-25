@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 let
   inherit (lib) mkDefault;
 in
@@ -14,13 +14,10 @@ in
     ./display-manager
     ./development
     ./games.nix
-    ./graphics.nix
     ./gstreamer.nix
     ./internet.nix
     ./multimedia.nix
     ./office.nix
-    ./terminal.nix
-    ./utilities.nix
   ];
   common = {
     development = {
@@ -31,6 +28,25 @@ in
       };
       qt.enable = mkDefault false;
     };
+  };
+  environment.systemPackages = with pkgs; [
+    btop
+    fd
+    gdu
+    ripgrep
+    tree
+    wget
+
+    ## Archives
+    zip
+    unzip
+    rar
+    unrar
+    p7zip
+  ];
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-all;
   };
   xdg.portal = {
     enable = true;

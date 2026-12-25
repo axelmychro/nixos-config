@@ -1,7 +1,10 @@
-{ lib, config, ... }: {
-  options.common.bluetooth.enable = lib.mkEnableOption "Bluetooth.";
-
-  config = lib.mkIf config.common.bluetooth.enable {
+{ lib, config, ... }:
+let
+  inherit (lib) mkEnableOption mkIf;
+in
+{
+  options.common.bluetooth.enable = mkEnableOption "Bluetooth.";
+  config = mkIf config.common.bluetooth.enable {
     hardware.bluetooth = {
       enable = true;
       powerOnBoot = false;

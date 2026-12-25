@@ -177,13 +177,10 @@
                   display_manager = "sdm";
                   binary_compatibility.enable = true;
                   games.enable = true;
-                  graphics.enable = true;
                   gstreamer.enable = false;
                   internet.enable = true;
                   multimedia.enable = true;
                   office.enable = true;
-                  terminal.enable = true;
-                  utilities.enable = true;
                 };
               }
             ];

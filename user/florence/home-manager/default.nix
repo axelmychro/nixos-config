@@ -17,21 +17,6 @@
       "docker"
       "libvirtd"
     ];
-    packages = with pkgs; [
-      tealdeer
-      eza
-      fd
-      ripgrep
-      trash-cli
-      constrict
-      obsidian
-      freetube
-      rstfmt
-      leaf-markdown-viewer
-
-      r2modman
-      gale
-    ];
   };
   home-manager = {
     extraSpecialArgs = {

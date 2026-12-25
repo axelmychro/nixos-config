@@ -17,7 +17,7 @@
         gst-libav
         gst-vaapi
       ];
-      variables.GST_PLUGIN_PATH = "/run/current-system/sw/lib/gstreamer-1.0/";
+      variables.GST_PLUGIN_PATH = "/run/current-system/sw/lib/gstreamer-1.0";
     };
   };
   options.common.gstreamer.enable = lib.mkEnableOption "GStreamer multimedia library options.";
