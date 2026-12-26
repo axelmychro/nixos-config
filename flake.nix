@@ -55,73 +55,6 @@
       mkConfig = import ./lib/mkconfig.nix { inherit inputs; };
     in
     {
-      apps.${system_architecture} =
-        let
-          refresh-git = "git reset; git add --all";
-          nixos-rebuild = "nixos-rebuild --sudo --install-bootloader";
-        in
-        builtins.mapAttrs
-          (name: script: {
-            program = "${pkgs.writeShellScriptBin name script}/bin/${name}";
-            type = "app";
-          })
-          {
-            build = ''
-              ${refresh-git}
-              ${nixos-rebuild} boot --flake .#$HOSTNAME
-            '';
-            check = ''
-              ${refresh-git}
-              ${nixos-rebuild} dry-run --flake .#$HOSTNAME
-            '';
-            run = ''
-              ${refresh-git}
-              ${nixos-rebuild} switch --flake .#$HOSTNAME
-            '';
-            update-flake = ''
-              nix flake update
-              ${refresh-git}
-            '';
-            clean = ''
-              sudo nix-collect-garbage --delete-old
-              sudo nix store optimise
-            '';
-            upgrade-channel = "nix-channel --update";
-            news = ''
-              curl -Ls https://nixos.org/blog/announcements \
-              	| pup 'h1, h2 text{}' \
-              	| rg -v '^(Footer|Blog / Announcements)$' \
-              	| tail
-            '';
-            default = "nix run .#run";
-          };
-      checks.${system_architecture}.pre-commit-check = inputs.git-hooks.lib.${system_architecture}.run {
-        src = ./.;
-        hooks = {
-          deadnix.enable = true;
-          nixfmt.enable = true;
-          statix.enable = true;
-        };
-      };
-      devShells.${system_architecture}.default =
-        let
-          inherit (self.checks.${system_architecture}.pre-commit-check) shellHook enabledPackages;
-        in
-        pkgs.mkShell {
-          inherit shellHook;
-          buildInputs = enabledPackages;
-        };
-      formatter.${system_architecture} =
-        let
-          config = self.checks.${system_architecture}.pre-commit-check.config;
-          inherit (config) package configFile;
-          script = "${pkgs.lib.getExe package} run --all-files --config ${configFile}";
-        in
-        pkgs.writeShellScriptBin "pre-commit-run" script;
-
-      #
-      # NixOS Configurations
-      #
       nixosConfigurations = {
         prts =
           let
@@ -163,6 +96,37 @@
               "florence"
               "priestess"
             ];
+          };
+      };
+
+      ###############
+      #### DEVEL ####
+      ###############
+
+      # Run the hooks with `nix fmt`.
+      formatter.${system_architecture} = self.checks.${system_architecture}.pre-commit-check.formatter;
+      # Run the hooks in a sandbox with `nix flake check`.
+      checks.${system_architecture} = {
+        pre-commit-check = inputs.git-hooks.lib.${system_architecture}.run {
+          src = ./.;
+          hooks = {
+            deadnix.enable = true;
+            nixfmt.enable = true;
+            statix.enable = true;
+          };
+        };
+      };
+      # Enter a development shell with `nix develop`.
+      # The hooks will be installed automatically.
+      # Or run pre-commit manually with `nix develop -c pre-commit run --all-files`
+      devShells.${system_architecture} = {
+        default =
+          let
+            inherit (self.checks.${system_architecture}.pre-commit-check) shellHook enabledPackages;
+          in
+          pkgs.mkShell {
+            inherit shellHook;
+            buildInputs = enabledPackages ++ [ pkgs.just ];
           };
       };
     };
