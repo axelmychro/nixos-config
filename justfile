@@ -2,12 +2,13 @@
 
 default: check
 
-refresh:
-    just --fmt
-    nix flake check
-    nix fmt
+refresh-git:
     git reset
     git add --all
+refresh:
+    nix flake check
+    nix fmt
+    just refresh-git
 rebuild operation:
     just refresh
     nixos-rebuild --sudo --install-bootloader {{ operation }} --flake ".#$HOSTNAME"
@@ -15,6 +16,7 @@ rebuild operation:
 build:
     just rebuild boot
 check:
+    just --fmt
     just rebuild dry-run
 run:
     just rebuild switch
@@ -25,7 +27,7 @@ clean:
 
 update-flake:
     nix flake update
-    just refresh
+    just refresh-git
 upgrade-channel:
     nix-channel --update
 
