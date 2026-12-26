@@ -35,6 +35,7 @@
       };
     };
     silentSDDM.url = "github:axelmychro/SilentSDDM/axelmychro/amiya";
+    akgrub.url = "github:axelmychro/akgrub/nixos-26.11";
 
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
