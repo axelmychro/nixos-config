@@ -1,13 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-let
-  inherit (lib) mkIf;
-in
-{
+{ pkgs, ... }: {
   imports = [
     ## Hardware
     ./audio.nix
@@ -38,7 +29,7 @@ in
   ];
   programs.gnupg.agent = {
     enable = true;
-    pinentryPackage = mkIf (!config.services.desktopManager.cosmic.enable) pkgs.pinentry-all;
+    pinentryPackage = pkgs.pinentry-egui;
   };
   xdg.portal = {
     enable = true;
