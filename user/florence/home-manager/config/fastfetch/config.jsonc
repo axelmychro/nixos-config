@@ -1,0 +1,88 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "source": "crux",
+    "padding": {
+      "top": 2,
+      "left": 2,
+      "right": 2,
+      "bottom": 2
+    }
+  },
+  "display": {
+    "separator": " \uf0da ",
+    "key": {
+      "type": "icon"
+    }
+  },
+  "modules": [
+    "title",
+    {
+      "type": "custom",
+      "format": "──────────────────────────SYSTEM", // 32 chars
+      "outputColor": "#6e6a86"
+    },
+    "localip",
+    "os",
+    "host",
+    "kernel",
+    "uptime",
+    "packages",
+    "locale",
+    {
+      "type": "custom",
+      "format": "─────────────────────DESKTOP", // 28 chars
+      "outputColor": "#6e6a86"
+    },
+    "shell",
+    "terminal",
+    "terminalfont",
+    "de",
+    "wm",
+    "wmtheme",
+    "theme",
+    "icons",
+    "font",
+    "cursor",
+    {
+      "type": "custom",
+      "format": "────────────────────────────HARDWARE", // 38 chars
+      "outputColor": "#6e6a86"
+    },
+    "display",
+    "cpu",
+    "gpu",
+    "memory",
+    "swap",
+    "disk",
+    "battery",
+    "poweradapter",
+    {
+      "type": "custom",
+      "format": "───────────────────────────DAILY", // 32 chars
+      "outputColor": "#6e6a86"
+    },
+    {
+      "type": "custom",
+      "key": "",
+      "keyIcon": "\udb82\udec4",
+      "format": "Gacha"
+    },
+    {
+      "type": "custom",
+      "key": "",
+      "keyIcon": "\udb81\uddca",
+      "format": "Language Course"
+    },
+    {
+      "type": "custom",
+      "key": "",
+      "keyIcon": "\udb81\ude38",
+      "format": "Flashcard"
+    },
+    {
+      "type": "colors",
+      "symbol": "square"
+    }
+  ]
+}
